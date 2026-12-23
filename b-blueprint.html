@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innotest — Variation B · Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--bg:#fff;--ink:#0d0f0d;--mute:#5b5f5b;--faint:#a1a5a0;--line:#e3e6e1;--grid:#f0f2ef;--green:#017830;--gsoft:#e8f3ec;--coral:#d93f3f;--csoft:#fbecec;
+  --sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.wrap{width:min(1280px,calc(100vw - 80px));margin:0 auto}
+.mono{font:500 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.g{color:var(--green)} .c{color:var(--coral)}
+/* blueprint grid: 1px lines every 80px */
+.gridbg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:80px 80px;background-position:center -1px}
+.cross{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cross i{position:absolute;background:#dfe3dd}
+.cross .h{left:0;right:0;height:1px}.cross .v{top:0;bottom:0;width:1px}
+.cross .xy{position:absolute;font:500 10.5px/1 var(--mono);color:var(--faint);padding:6px 8px;white-space:nowrap}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:6px;font:700 21px/1 'Plus Jakarta Sans',var(--sans);letter-spacing:-.02em}
+.links{display:flex;gap:4px}
+.links a{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;color:var(--mute);border:1px solid transparent;border-radius:6px}
+.links a:hover{border-color:var(--line);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:8px;background:var(--ink);color:#fff;font:500 14px/1 var(--sans);transition:background .3s}
+.btn:hover{background:var(--green)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:#fff}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding-top:68px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:calc(100vh - 68px)}
+.hero h1{font:500 clamp(60px,6.6vw,100px)/.98 var(--sans);letter-spacing:-.045em;margin:26px 0 26px}
+.hero h1 .gr{color:var(--faint)}
+.hero p{color:var(--mute);font-size:18px;max-width:470px;margin:0 0 36px}
+.ctas{display:flex;gap:12px}
+.specs{display:flex;gap:0;margin-top:64px;border:1px solid var(--line);border-radius:8px;background:#fff;width:max-content}
+.specs div{padding:14px 18px;border-right:1px solid var(--line)}
+.specs div:last-child{border:0}
+.specs b{display:block;font:500 15px/1.2 var(--sans);margin-top:6px;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+
+/* the Scout object: flat 3D cube */
+.scene{position:relative;height:620px;display:grid;place-items:center}
+.orbit{position:absolute;inset:0}
+.cube{--s:190px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(calc(-22deg + var(--my) * -14deg)) rotateY(calc(-34deg + var(--mx) * 26deg + var(--spin,0deg)))}
+.cube .f{position:absolute;inset:0;border:1.5px solid var(--ink);background:#fff;display:grid;place-items:center;backface-visibility:hidden}
+.cube .fr{transform:translateZ(calc(var(--s)/2))}
+.cube .bk{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube .rt{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:#f4f5f2}
+.cube .lt{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:#f4f5f2}
+.cube .tp{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:var(--green);border-color:var(--green)}
+.cube .bt{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube .f span{font:500 12px/1 var(--mono);letter-spacing:.14em}
+.node{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-50%)}
+.node i{width:7px;height:7px;border:1.5px solid var(--ink);border-radius:2px}
+.node.on i{background:var(--green);border-color:var(--green)}
+
+/* section frame */
+.sec{position:relative;border-bottom:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:96px 0 0}
+.h2{font:500 clamp(44px,4.6vw,68px)/1.02 var(--sans);letter-spacing:-.04em;margin:18px 0 0;max-width:820px}
+
+/* 01 generate */
+#gen{height:360vh}
+#gen .stick,#trace .stick{display:flex;flex-direction:column}
+#gen .body,#trace .body{position:relative;flex:1}
+#gen .stage{position:absolute;inset:48px 0 64px 0}
+#gen svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wire{fill:none;stroke:var(--ink);stroke-width:1.25}
+.wire.dash{stroke:var(--line);stroke-dasharray:4 6}
+.pcard{position:absolute;left:0;top:50%;transform:translateY(-50%);width:360px;border:1px solid var(--ink);border-radius:10px;background:#fff;padding:18px}
+.pcard .t{font:500 20px/1.3 var(--sans);letter-spacing:-.02em;margin:14px 0 16px;min-height:52px}
+.pcard .r{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.packet{position:absolute;left:0;top:0;font:500 11px/1 var(--mono);background:var(--ink);color:#fff;padding:7px 9px;border-radius:5px;transform:translate(-50%,-50%);white-space:nowrap}
+#gcube{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#gcube .cube{--s:130px}
+.tcs{position:absolute;right:0;top:0;bottom:0;width:380px;display:flex;flex-direction:column;justify-content:space-between}
+.tc{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;opacity:var(--o,0);transform:translateX(calc((1 - var(--o,0)) * 24px))}
+.tc .ti{font:500 14.5px/1.3 var(--sans);letter-spacing:-.01em}
+.pill{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}
+.pill.pos{color:var(--green);border-color:#bcdcc8}.pill.neg{color:var(--coral);border-color:#efc4c4}
+.gnote{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);opacity:var(--o,0)}
+
+/* 02 pipeline (side scroll) */
+#pipe{height:480vh}
+#pipe .stick{display:flex;flex-direction:column}
+.pview{position:relative;flex:1;margin-top:40px}
+.ptrack{position:absolute;left:0;top:0;bottom:0;width:3800px;will-change:transform}
+.ptrack svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.lane-base{stroke:var(--line);stroke-width:1.25;stroke-dasharray:4 6;fill:none}
+.lane-done{stroke:var(--ink);stroke-width:1.5;fill:none}
+.lane-bad{stroke:var(--coral);stroke-width:2;fill:none}
+.gate{position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(var(--faint) 0 3px,transparent 3px 8px)}
+.station{position:absolute;top:0;width:360px;border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;transform:translateX(-50%)}
+.station h4{font:500 26px/1.1 var(--sans);letter-spacing:-.03em;margin:10px 0 8px}
+.station p{margin:0;color:var(--mute);font-size:14.5px}
+.station .kv{margin-top:14px;border-top:1px solid var(--line)}
+.station .kv div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font:400 12.5px/1 var(--mono);color:var(--mute)}
+.lab{position:absolute;font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:#fff;padding:3px 6px;transform:translateY(-50%)}
+.head{position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:var(--green);z-index:2}
+.head::before{content:"RUN HEAD";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--green);white-space:nowrap}
+.endstat{position:absolute;display:flex;align-items:center;gap:8px;transform:translateY(-50%);font:500 12px/1 var(--mono)}
+.dot{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;font:600 11px/1 var(--sans);transition:.3s}
+.dot.ok{background:var(--green);border-color:var(--green)}.dot.ko{background:var(--coral);border-color:var(--coral)}
+.pfoot{display:flex;justify-content:space-between;padding:22px 0 34px;border-top:1px solid var(--line)}
+
+/* 03 trace */
+#trace{height:320vh}
+.tgrid{position:absolute;inset:40px 0 50px 0}
+.tgrid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tw{fill:none;stroke:var(--ink);stroke-width:1.25}
+.box{position:absolute;border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px 18px;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 16px))}
+.box.fail{border-color:var(--coral)}
+.box h5{margin:8px 0 0;font:500 19px/1.25 var(--sans);letter-spacing:-.02em}
+.cause{font:400 17px/1.5 var(--sans);margin:8px 0 0}
+.cause span{opacity:calc(.15 + var(--r,0) * .85)}
+.diff{font:400 12.5px/1.85 var(--mono);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.diff div{padding:0 12px;white-space:pre}
+.diff .m{background:var(--csoft);color:#8f2424}.diff .p{background:var(--gsoft);color:#045c26}
+
+/* 04 modules */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px;position:relative}
+.cell{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 28px 30px;min-height:330px;display:flex;flex-direction:column;background:#fff;transition:background .3s}
+.cell:hover{background:#fbfcfa}
+.cell .glyph{height:150px;display:grid;place-items:center;margin:16px 0}
+.cell h3{font:500 26px/1.1 var(--sans);letter-spacing:-.03em;margin:auto 0 8px}
+.cell p{margin:0;color:var(--mute);font-size:14.5px;max-width:320px}
+.glyph svg{overflow:visible}
+.glyph .s{fill:none;stroke:var(--ink);stroke-width:1.5}
+.glyph .gfill{fill:var(--green)}
+@keyframes bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.perf rect{transform-origin:50% 100%;transform-box:fill-box;animation:bar 1.6s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.api .s.d{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes rec{50%{opacity:.25}}
+.rt .gfill{animation:rec 1.2s steps(1) infinite}
+@keyframes click{0%,60%,100%{transform:translate(0,0)}30%{transform:translate(18px,14px)}}
+.ui .cur{animation:click 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+.a11y .half{transform-origin:60px 60px;animation:ring 8s linear infinite}
+
+/* 05 integrations */
+.ints{padding:0 0 120px}
+.iwrap{position:relative;height:520px;margin-top:40px}
+.iwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.iw{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-dasharray:5 7;animation:flow 2s linear infinite}
+.inode{position:absolute;width:300px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px;transform:translate(-50%,-50%)}
+.inode h4{margin:6px 0 6px;font:500 22px/1.1 var(--sans);letter-spacing:-.02em}
+.inode p{margin:0;color:var(--mute);font-size:14px}
+
+/* cta, footer */
+.cta{position:relative;padding:130px 0;text-align:center;border-bottom:1px solid var(--line)}
+.cta .h2{margin:18px auto 0}
+.tryline{display:flex;align-items:center;gap:12px;max-width:760px;margin:44px auto 0;border:1px solid var(--ink);border-radius:10px;padding:8px 8px 8px 18px;background:#fff}
+.tryline input{all:unset;flex:1;text-align:left;font:500 17px/1 var(--sans)}
+.tryline input::placeholder{color:var(--faint)}
+.reply{height:20px;margin-top:16px}
+footer{padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fgrid h4{margin:0 0 14px}
+.fgrid a:not(.logo){display:block;color:var(--mute);font-size:14.5px;margin-bottom:9px}
+.legal{display:flex;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg width="27" height="31" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#0d0f0d"/></svg>Innotest</a>
+  <div class="links"><a href="#">Platform</a><a href="#">Testing</a><a href="#">AI</a><a href="#">Capabilities</a><a href="#">Resources</a></div>
+  <a class="btn" href="#">Start a Project</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero gridbg" id="hero">
+  <div class="cross" id="cross1"><i class="h"></i><i class="v"></i><span class="xy"></span></div>
+  <div class="wrap">
+    <div>
+      <span class="tag mono reveal"><i></i>Scout AI · now in Innotest</span>
+      <h1><span data-split>Describe the test.</span><br><span data-split class="gr"><span class="g">Scout</span> runs it.</span></h1>
+      <p class="reveal" style="--d:400ms">One AI-powered platform for UI, API and performance testing. Scout AI plans, authors, runs and analyses your tests from a plain-English objective.</p>
+      <div class="ctas reveal" style="--d:550ms"><a class="btn" href="#">Get Started</a><a class="btn line" href="#mods">Explore modules</a></div>
+      <div class="specs mono reveal" style="--d:700ms"><div>Input<b>Describe · Record · Import</b></div><div>Runs in<b>Real browsers</b></div><div>Returns<b>Root cause + fix</b></div></div>
+    </div>
+    <div class="scene" id="scene">
+      <svg class="orbit" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid meet"><ellipse cx="300" cy="310" rx="270" ry="210" fill="none" stroke="#dfe3dd" stroke-dasharray="3 6"/><ellipse cx="300" cy="310" rx="170" ry="130" fill="none" stroke="#eceee9"/><g id="spokes" stroke="#e3e6e1"></g></svg>
+      <div class="cube" id="cube1"><div class="f fr"><span>SCOUT</span></div><div class="f bk"></div><div class="f rt"></div><div class="f lt"></div><div class="f tp"></div><div class="f bt"></div></div>
+      <div id="orbitnodes"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 · GENERATE -->
+<section class="sec pin" id="gen"><div class="stick">
+  <div class="wrap shead"><span class="mono"><span class="g">01</span> / Describe → Generate</span><span class="mono">Fig. 1 — one objective in, structured test cases out</span></div>
+  <div class="wrap body">
+    <div class="stage" id="gstage">
+      <svg class="wires" id="gwires"></svg>
+      <div class="pcard" id="pcard"><div style="display:flex;justify-content:space-between"><span class="mono">Objective</span><span class="mono">Describe ▾</span></div>
+        <div class="t" id="ptext"></div>
+        <div class="r"><span class="mono">https://shop.test/checkout</span><span class="mono">Desktop</span></div></div>
+      <div class="packet" id="packet">OBJECTIVE.TXT</div>
+      <div id="gcube"><div class="cube" id="cube2"><div class="f fr"><span>SCOUT</span></div><div class="f bk"></div><div class="f rt"></div><div class="f lt"></div><div class="f tp"></div><div class="f bt"></div></div></div>
+      <div class="tcs" id="tcs">
+        <div class="tc"><span class="mono">TC-001</span><span class="ti">Guest checks out with a saved card</span><span class="pill pos">Pos</span></div>
+        <div class="tc"><span class="mono">TC-002</span><span class="ti">Guest checks out with a new card</span><span class="pill pos">Pos</span></div>
+        <div class="tc"><span class="mono">TC-003</span><span class="ti">Declined payment shows a clear error</span><span class="pill neg">Neg</span></div>
+        <div class="tc"><span class="mono">TC-004</span><span class="ti">Expired card shows an inline error</span><span class="pill neg">Neg</span></div>
+        <div class="tc"><span class="mono">TC-005</span><span class="ti">Minimum order value is enforced</span><span class="pill">Bnd</span></div>
+      </div>
+      <div class="gnote mono" id="gnote">5 test cases · review and edit before you run</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 · PIPELINE -->
+<section class="sec pin gridbg" id="pipe"><div class="stick">
+  <div class="wrap shead"><span class="mono"><span class="g">02</span> / Plan → Author → Run → Analyse</span><span class="mono">Keep scrolling · the pipeline moves sideways</span></div>
+    <div class="pview" id="pview">
+    <div class="ptrack" id="ptrack"><svg id="psvg"></svg></div>
+    <div class="head"></div>
+  </div>
+  <div class="wrap pfoot mono"><span id="pstage">Stage · Plan</span><span id="pcount">0 / 5 complete</span></div>
+</div></section>
+
+<!-- 03 · TRACE -->
+<section class="sec pin" id="trace"><div class="stick">
+  <div class="wrap shead"><span class="mono"><span class="g">03</span> / Analyse → Resolve</span><span class="mono">Fig. 3 — failure trace</span></div>
+  <div class="wrap"><h2 class="h2" data-split>Every failure gets traced back to a cause.</h2></div>
+  <div class="wrap body">
+    <div class="tgrid" id="tgrid">
+      <svg id="tsvg"></svg>
+      <div class="box fail" id="b1" style="left:0;top:20px;width:330px"><span class="mono c">✕ Failed · TC-004</span><h5>Expired card shows an inline error</h5><div class="mono" style="margin-top:8px">Chromium · Staging · Run #13</div></div>
+      <div class="box" id="b2" style="left:0;top:230px;width:430px"><span class="mono">Potential root cause</span><p class="cause" id="cause"><span>The expiry check compares the card date</span> <span>against a stale value, so expired cards</span> <span>pass client-side validation and</span> <span>no inline error is shown.</span></p></div>
+      <div class="box" id="b3" style="left:560px;top:150px;width:300px"><span class="mono">Output A</span><h5>Raise bug</h5><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Send it to Jira or Azure DevOps with steps, logs and screenshots.</p></div>
+      <div class="box" id="b4" style="left:560px;top:330px;width:460px"><span class="mono">Output B · AI-assisted, review first</span><h5>Generate fix</h5>
+        <div class="diff"><div class="m">-  if (card.expiry &lt; CACHED_DATE) return true;</div><div class="p">+  if (isExpired(card.expiry)) {</div><div class="p">+    showInlineError("Card has expired");</div><div class="p">+    return false;</div><div class="p">+  }</div></div></div>
+      <div class="box" id="b5" style="right:0;top:20px;width:250px;border-color:var(--green)"><span class="mono g">✓ Run again</span><h5>5 of 5 passed</h5></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 · MODULES -->
+<section class="sec" id="mods" style="padding-bottom:120px">
+  <div class="wrap shead" style="padding-top:120px"><span class="mono"><span class="g">04</span> / Testing modules</span><span class="mono">Hover a module</span></div>
+  <div class="wrap"><h2 class="h2" data-split>Every kind of test, on one platform.</h2>
+    <div class="mgrid" id="mgrid">
+      <div class="cross" id="cross2" style="z-index:2"><i class="h"></i><i class="v"></i><span class="xy"></span></div>
+      <div class="cell"><span class="mono">M-01</span><div class="glyph" data-depth="6"><svg width="120" height="120" viewBox="0 0 120 120"><path class="s" d="M60 18 98 38v44L60 102 22 82V38z"/><path class="s" d="M22 38l38 20 38-20M60 58v44"/><path class="gfill" d="M60 18 98 38 60 58 22 38z"/></svg></div><h3>Scout AI</h3><p>Describe a scenario. Scout generates and runs the test cases.</p></div>
+      <div class="cell ui"><span class="mono">M-02</span><div class="glyph" data-depth="6"><svg width="140" height="120" viewBox="0 0 140 120"><rect class="s" x="10" y="14" width="120" height="86" rx="6"/><path class="s" d="M10 30h120"/><rect class="s" x="26" y="46" width="52" height="12" rx="2"/><rect class="gfill" x="26" y="68" width="34" height="14" rx="3"/><path class="cur" d="M70 56l0 26 7-7 6 12 5-2-6-12 10 0z" fill="#0d0f0d"/></svg></div><h3>UI Testing</h3><p>Author, inspect and automate end-to-end user flows across browsers.</p></div>
+      <div class="cell api"><span class="mono">M-03</span><div class="glyph" data-depth="6"><svg width="150" height="110" viewBox="0 0 150 110"><rect class="s" x="6" y="30" width="40" height="50" rx="5"/><rect class="s" x="104" y="30" width="40" height="50" rx="5"/><path class="s d" d="M48 46h54"/><path class="s d" d="M102 64H48" style="animation-direction:reverse"/><text x="26" y="60" font-family="Geist Mono" font-size="9" text-anchor="middle">REQ</text><text x="124" y="60" font-family="Geist Mono" font-size="9" text-anchor="middle">200</text></svg></div><h3>API Testing</h3><p>Test REST and GraphQL endpoints, payloads and response schemas.</p></div>
+      <div class="cell perf"><span class="mono">M-04</span><div class="glyph" data-depth="6"><svg width="140" height="110" viewBox="0 0 140 110"><path class="s" d="M8 100h124"/><rect class="s" x="16" y="30" width="14" height="70"/><rect class="s" x="40" y="20" width="14" height="80" style="animation-delay:.2s"/><rect class="s" x="64" y="40" width="14" height="60" style="animation-delay:.4s"/><rect class="gfill" x="88" y="12" width="14" height="88" style="animation-delay:.6s"/><rect class="s" x="112" y="34" width="14" height="66" style="animation-delay:.8s"/></svg></div><h3>Performance Testing</h3><p>Simulate high-traffic load to find latency, bottlenecks and limits.</p></div>
+      <div class="cell rt"><span class="mono">M-05</span><div class="glyph" data-depth="6"><svg width="140" height="110" viewBox="0 0 140 110"><rect class="s" x="10" y="14" width="120" height="82" rx="6"/><circle class="gfill" cx="30" cy="32" r="6"/><text x="42" y="36" font-family="Geist Mono" font-size="10">LIVE</text><path class="s" d="M28 80l22-20 18 12 22-26 22 18"/></svg></div><h3>Real Time</h3><p>Live browser sessions to record actions, inspect the DOM and debug.</p></div>
+      <div class="cell a11y"><span class="mono">M-06</span><div class="glyph" data-depth="6"><svg width="120" height="120" viewBox="0 0 120 120"><circle class="s" cx="60" cy="60" r="44"/><path class="gfill half" d="M60 16a44 44 0 0 1 0 88z"/><text x="60" y="64" font-family="Geist Mono" font-size="11" text-anchor="middle" fill="#fff" style="mix-blend-mode:difference">AA</text></svg></div><h3>Accessibility Testing</h3><p>Audit against WCAG for contrast, keyboard and screen reader issues.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · INTEGRATIONS -->
+<section class="sec ints gridbg">
+  <div class="wrap shead"><span class="mono"><span class="g">05</span> / Integrations</span><span class="mono">Connected</span></div>
+  <div class="wrap"><h2 class="h2" data-split>Wired into the tools you already use.</h2>
+    <div class="iwrap" id="iwrap">
+      <svg id="isvg"></svg>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"><div class="cube" style="--s:96px" id="cube3"><div class="f fr"><span style="font-size:9px">SCOUT</span></div><div class="f bk"></div><div class="f rt"></div><div class="f lt"></div><div class="f tp"></div><div class="f bt"></div></div></div>
+      <div class="inode reveal" style="left:17%;top:24%"><span class="mono">In · Out</span><h4>Jira</h4><p>A story’s summary, description, acceptance criteria and comments become the plan.</p></div>
+      <div class="inode reveal" style="left:83%;top:24%;--d:120ms"><span class="mono">In</span><h4>GitHub</h4><p>Import the objective from your repository.</p></div>
+      <div class="inode reveal" style="left:50%;top:88%;--d:240ms"><span class="mono">In · Out</span><h4>Azure DevOps</h4><p>Generate from existing test cases. Push reviewed ones to Azure Test Plans.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta gridbg">
+  <div class="wrap"><span class="tag mono"><i></i>Try it</span>
+    <h2 class="h2" data-split>Describe your first test.</h2>
+    <label class="tryline"><input id="try" placeholder="Sign in with valid credentials and see the avatar"><span class="btn">Run with Scout</span></label>
+    <div class="mono reply" id="reply"></div></div>
+</section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#"><svg width="27" height="31" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#0d0f0d"/></svg>Innotest</a><p style="color:var(--mute);max-width:290px;font-size:14.5px">AI-powered UI, API and performance testing, from test creation to confident releases.</p></div>
+    <div><h4 class="mono">Testing</h4><a href="#">UI Testing</a><a href="#">API Testing</a><a href="#">Performance Testing</a><a href="#">Scout AI</a></div>
+    <div><h4 class="mono">Capabilities</h4><a href="#">Test Data Management</a><a href="#">Planning &amp; Scheduling</a><a href="#">Parallel Execution</a><a href="#">Reporting</a></div>
+    <div><h4 class="mono">Company</h4><a href="#">About Us</a><a href="#">Contact</a><a href="#">Documentation</a><a href="#">FAQs</a></div>
+  </div>
+  <div class="legal mono"><span>Innotest is a product of Innocito</span><span>© 2026 InnoTest</span></div>
+</div></footer>
+
+<div class="vswitch"><a href="a-editorial.html">A · Editorial</a><a class="on" href="b-blueprint.html">B · Blueprint</a><a href="c-fluid.html">C · Fluid</a></div>
+
+<script src="shared/motion.js"></script>
+<script>
+const {seg,ease,easeIO,pin,lerp} = M;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+
+/* crosshair readouts */
+function crosshair(area, cross){
+  const h=cross.querySelector('.h'), v=cross.querySelector('.v'), xy=cross.querySelector('.xy');
+  area.addEventListener('pointermove',e=>{const r=area.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; h.style.top=y+'px'; v.style.left=x+'px'; xy.style.left=(x+8)+'px'; xy.style.top=(y+6)+'px'; xy.textContent=`X ${String(Math.round(x)).padStart(4,'0')}  Y ${String(Math.round(y)).padStart(4,'0')}`; cross.style.opacity=1;});
+  area.addEventListener('pointerleave',()=>cross.style.opacity=0); cross.style.opacity=0; cross.style.transition='opacity .3s';
+}
+crosshair(document.getElementById('hero'), document.getElementById('cross1'));
+crosshair(document.getElementById('mgrid'), document.getElementById('cross2'));
+
+/* hero orbit: modules orbit the Scout object */
+const mods=['UI testing','API testing','Performance','Real time','Accessibility','Jira · GitHub · Azure'];
+const on=document.getElementById('orbitnodes'), scene=document.getElementById('scene'), spokes=document.getElementById('spokes');
+const nodes=mods.map((m,i)=>{const d=document.createElement('div'); d.className='node'+(i==5?' on':''); d.innerHTML=`<i></i>${m}`; on.appendChild(d); return d;});
+const lines=mods.map(()=>el('line',{'stroke-dasharray':'2 5'},spokes));
+let ang=0; const cube1=document.getElementById('cube1');
+(function orbit(){ ang+=0.0016; const W=scene.clientWidth,H=scene.clientHeight, sx=W/600, sy=H/620;
+  nodes.forEach((n,i)=>{const a=ang+i*Math.PI*2/6 + scrollY*0.0009; const x=300+Math.cos(a)*270, y=310+Math.sin(a)*210; n.style.left=(x*sx + M.mouse.x*-10)+'px'; n.style.top=(y*sy + M.mouse.y*-8)+'px'; n.style.opacity=.55+.45*((Math.sin(a)+1)/2); lines[i].setAttribute('x1',300);lines[i].setAttribute('y1',310);lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y);});
+  cube1.style.setProperty('--spin', (scrollY*0.08)+'deg');
+  requestAnimationFrame(orbit); })();
+
+/* 01 generate: objective -> cube -> test cases */
+const gstage=document.getElementById('gstage'), gw=document.getElementById('gwires'), pcard=document.getElementById('pcard'), packet=document.getElementById('packet'), ptext=document.getElementById('ptext'), tcs=[...document.querySelectorAll('#tcs .tc')], cube2=document.getElementById('cube2'), gnote=document.getElementById('gnote');
+const objective='Verify a guest can check out with a saved card';
+let inWire, outWires=[];
+function buildGen(){ gw.innerHTML=''; const R=gstage.getBoundingClientRect(); const c={x:R.width/2,y:R.height/2};
+  const pr=pcard.getBoundingClientRect(); const a={x:pr.right-R.left, y:pr.top-R.top+pr.height/2};
+  el('path',{d:`M${a.x} ${a.y} L${c.x-80} ${c.y}`,class:'wire dash'},gw);
+  inWire=el('path',{d:`M${a.x} ${a.y} L${c.x-80} ${c.y}`,class:'wire'},gw);
+  outWires=tcs.map(t=>{const r=t.getBoundingClientRect(); const b={x:r.left-R.left,y:r.top-R.top+r.height/2}; const mx=(c.x+80+b.x)/2;
+    el('path',{d:`M${c.x+80} ${c.y} C${mx} ${c.y} ${mx} ${b.y} ${b.x} ${b.y}`,class:'wire dash'},gw);
+    return el('path',{d:`M${c.x+80} ${c.y} C${mx} ${c.y} ${mx} ${b.y} ${b.x} ${b.y}`,class:'wire'},gw);});
+  [inWire,...outWires].forEach(w=>{const L=w.getTotalLength(); w.dataset.l=L; w.style.strokeDasharray=L; w.style.strokeDashoffset=L;});
+}
+addEventListener('load',buildGen); addEventListener('resize',buildGen); setTimeout(buildGen,600);
+pin(document.getElementById('gen'), p=>{
+  if(!inWire) return;
+  ptext.textContent=objective.slice(0,Math.round(seg(p,0,.16)*objective.length));
+  const w=seg(p,.16,.32); inWire.style.strokeDashoffset=inWire.dataset.l*(1-w);
+  const pt=inWire.getPointAtLength(inWire.dataset.l*ease(seg(p,.2,.36))); packet.style.left=pt.x+'px'; packet.style.top=pt.y+'px'; packet.style.opacity=(p>.18&&p<.37)?1:0;
+  cube2.style.setProperty('--spin', (easeIO(seg(p,.34,.48))*360)+'deg');
+  outWires.forEach((o,i)=>{const k=ease(seg(p,.46+i*.05,.6+i*.05)); o.style.strokeDashoffset=o.dataset.l*(1-k); tcs[i].style.setProperty('--o',ease(seg(p,.56+i*.05,.64+i*.05)));});
+  gnote.style.setProperty('--o',seg(p,.84,.92));
+});
+
+/* 02 pipeline: lanes pass a fixed run head */
+const ptrack=document.getElementById('ptrack'), psvg=document.getElementById('psvg'), pview=document.getElementById('pview'), pstage=document.getElementById('pstage'), pcount=document.getElementById('pcount');
+const TW=3800, start=520, gates=[{x:900,n:'Plan',d:'Scout opens the URL and maps the page: forms, fields, buttons and states.',kv:[['URL','/checkout'],['Forms','3'],['Saved cards','2']]},{x:1700,n:'Author',d:'Each case becomes steps in plain English you can read and edit.',kv:[['Steps','4–7 each'],['Format','Plain English'],['Editable','Yes']]},{x:2500,n:'Run',d:'Runs in a real browser with live preview, logs, network and a gallery.',kv:[['Browser','Chromium'],['Viewport','1280 × 720'],['Mode','Headless']]},{x:3300,n:'Analyse',d:'Pass or fail, plus a root cause for every failure.',kv:[['Passed','4'],['Failed','1'],['Duration','2m 24s']]}];
+const lanesY=[0,1,2,3,4], names=['TC-001 Saved card','TC-002 New card','TC-003 Declined','TC-004 Expired card','TC-005 Min. order'];
+let L=[],ends=[];
+function buildPipe(){ psvg.innerHTML=''; ptrack.querySelectorAll('.station,.gate,.lab,.endstat').forEach(n=>n.remove()); L=[];ends=[];
+  const H=pview.clientHeight; const top=Math.max(300,H*.52), gap=Math.min(48,(H-top-60)/5);
+  gates.forEach(g=>{const d=document.createElement('div'); d.className='gate'; d.style.left=g.x+'px'; ptrack.appendChild(d);
+    const s=document.createElement('div'); s.className='station'; s.style.left=g.x+'px'; s.style.top='8px'; s.innerHTML=`<span class="mono">Stage ${gates.indexOf(g)+1}</span><h4>${g.n}</h4><p>${g.d}</p><div class="kv">${g.kv.map(k=>`<div><span>${k[0]}</span><span>${k[1]}</span></div>`).join('')}</div>`; ptrack.appendChild(s); s.style.maxHeight=(top-24)+'px'; s.style.overflow='hidden';});
+  lanesY.forEach(i=>{const y=top+i*gap+20; el('path',{d:`M${start} ${y} H${TW-200}`,class:'lane-base'},psvg);
+    const done=el('path',{d:`M${start} ${y} H${TW-200}`,class:'lane-done'},psvg);
+    const bad= i===3? el('path',{d:`M${gates[2].x} ${y} H${TW-200}`,class:'lane-bad'},psvg):null;
+    const lab=document.createElement('div'); lab.className='lab'; lab.style.left=(start-10)+'px'; lab.style.top=y+'px'; lab.style.transform='translate(-100%,-50%)'; lab.textContent=names[i]; ptrack.appendChild(lab);
+    const es=document.createElement('div'); es.className='endstat'; es.style.left=(TW-190)+'px'; es.style.top=y+'px'; es.innerHTML=`<span class="dot">${i===3?'✕':'✓'}</span>${i===3?'Failed':'Passed'}`; ptrack.appendChild(es);
+    L.push({done,bad,y}); ends.push(es.querySelector('.dot'));
+  });
+}
+addEventListener('load',buildPipe); addEventListener('resize',buildPipe); setTimeout(buildPipe,600);
+pin(document.getElementById('pipe'), p=>{
+  const vw=innerWidth; const maxX=TW-vw/2-120, minX=start-vw/2-60; const off=lerp(minX,maxX,easeIO(p)); ptrack.style.transform=`translate3d(${-off}px,0,0)`;
+  const headX=off+vw/2; // head position in track space
+  L.forEach((l,i)=>{const w=Math.max(0,Math.min(headX,TW-200)-start); l.done.setAttribute('d',`M${start} ${l.y} H${start+w}`); if(l.bad){const bw=Math.max(0,Math.min(headX,TW-200)-gates[2].x); l.bad.setAttribute('d',`M${gates[2].x} ${l.y} H${gates[2].x+bw}`); l.bad.style.opacity=bw>0?1:0;} });
+  const reached=headX>=TW-210; ends.forEach((d,i)=>{d.classList.toggle(i===3?'ko':'ok',reached);});
+  let st='Plan'; gates.forEach(g=>{if(headX>=g.x-40)st=g.n;}); pstage.textContent='Stage · '+st; pcount.textContent=(reached?5:0)+' / 5 complete'+(reached?' · 1 failed':'');
+});
+
+/* 03 trace */
+const tsvg=document.getElementById('tsvg'), tgrid=document.getElementById('tgrid'), B=[1,2,3,4,5].map(i=>document.getElementById('b'+i)), cs=[...document.querySelectorAll('#cause span')];
+let TWs=[];
+function anchor(e,side){const R=tgrid.getBoundingClientRect(), r=e.getBoundingClientRect(); return side==='b'?{x:r.left-R.left+40,y:r.bottom-R.top}:side==='t'?{x:r.left-R.left+40,y:r.top-R.top}:side==='r'?{x:r.right-R.left,y:r.top-R.top+r.height/2}:{x:r.left-R.left,y:r.top-R.top+r.height/2};}
+function buildTrace(){ tsvg.innerHTML=''; B.forEach(b=>b.style.setProperty('--o',1));
+  const a=anchor(B[0],'b'), b=anchor(B[1],'t'), r2=anchor(B[1],'r'), l3=anchor(B[2],'l'), l4=anchor(B[3],'l'), r1=anchor(B[0],'r'), l5=anchor(B[4],'l'), r4=anchor(B[3],'r');
+  const mk=d=>{const p=el('path',{d,class:'tw'},tsvg); const L=p.getTotalLength(); p.dataset.l=L; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; return p;};
+  const mid=(r2.x+l3.x)/2;
+  TWs=[mk(`M${a.x} ${a.y} V${b.y}`), mk(`M${r2.x} ${r2.y} H${mid} V${l3.y} H${l3.x}`), mk(`M${r2.x} ${r2.y} H${mid} V${l4.y} H${l4.x}`), mk(`M${r4.x} ${r4.y} H${r4.x+40} V${l5.y} H${l5.x}`)];
+  TWs[3].style.stroke='var(--green)';
+}
+addEventListener('load',buildTrace); addEventListener('resize',buildTrace); setTimeout(buildTrace,600);
+pin(document.getElementById('trace'), p=>{
+  if(!TWs.length) return;
+  B[0].style.setProperty('--o',ease(seg(p,0,.08)));
+  TWs[0].style.strokeDashoffset=TWs[0].dataset.l*(1-seg(p,.06,.16)); B[1].style.setProperty('--o',ease(seg(p,.12,.2)));
+  cs.forEach((s,i)=>s.style.setProperty('--r',seg(p,.18+i*.08,.26+i*.08)));
+  TWs[1].style.strokeDashoffset=TWs[1].dataset.l*(1-seg(p,.5,.6)); B[2].style.setProperty('--o',ease(seg(p,.56,.64)));
+  TWs[2].style.strokeDashoffset=TWs[2].dataset.l*(1-seg(p,.58,.68)); B[3].style.setProperty('--o',ease(seg(p,.64,.72)));
+  TWs[3].style.strokeDashoffset=TWs[3].dataset.l*(1-seg(p,.76,.88)); B[4].style.setProperty('--o',ease(seg(p,.86,.94)));
+});
+
+/* integrations wires */
+function buildInt(){ const s=document.getElementById('isvg'), w=document.getElementById('iwrap'); s.innerHTML=''; const W=w.clientWidth,H=w.clientHeight; const c={x:W/2,y:H/2};
+  [[.17,.24],[.83,.24],[.5,.88]].forEach(([x,y])=>el('path',{d:`M${c.x} ${c.y} L${x*W} ${y*H}`,class:'iw'},s)); }
+addEventListener('load',buildInt); addEventListener('resize',buildInt);
+(function spin3(){ document.getElementById('cube3').style.setProperty('--spin',(performance.now()*0.02)+'deg'); requestAnimationFrame(spin3); })();
+
+document.getElementById('try').addEventListener('keydown',e=>{ if(e.key!=='Enter')return; const r=document.getElementById('reply'); const s=['Reading your objective…','Planning scenarios…','Ready to review your test cases']; let i=0; r.textContent=s[0]; const t=setInterval(()=>{ if(++i>=s.length){clearInterval(t);return;} r.textContent=s[i]; },1100); });
+</script>
+</body>
+</html>

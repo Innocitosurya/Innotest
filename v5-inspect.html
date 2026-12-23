@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innotest — Version 5</title>
+<meta name="description" content="Innotest is an AI-powered testing platform. Describe a flow in one sentence and Scout AI plans, runs and explains the tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css?v=6">
+<link rel="stylesheet" href="shared/v5.css?v=6">
+</head>
+<body class="v5">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main"><div class="nav-in">
+  <a class="logo" href="#" aria-label="Innotest home"><svg width="22" height="26" viewBox="4 4 27 32" aria-hidden="true"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#101513"/></svg>Innotest</a>
+  <div class="links" id="v5-links">
+    <a href="#how">How it works</a><a href="#modules">Modules</a><a href="#ints">Integrations</a><a href="#voices">Customers</a><a href="#faq">FAQ</a>
+    <a class="btn g menu-cta" href="#cta">Book a demo</a>
+  </div>
+  <div class="navr"><a class="navlink" href="#">Sign in</a><a class="btn g" href="#cta">Book a demo</a></div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="v5-links" aria-label="Open menu"><span></span><span></span></button>
+</div></nav>
+
+<main id="main">
+
+<!-- 01 HERO: the hero builds itself box by box, then Scout checks it (contrast and alt text are measured live on this page) -->
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <p class="eyebrow ib" data-ib="eyebrow"><span class="dot"></span>AI-powered software testing</p>
+    <h1 class="h1 ib" data-ib="h1" data-check="contrast">Every release, tested <span class="g">before it ships.</span></h1>
+    <p class="sub ib" data-ib="p" data-check="contrast">Describe a flow in one sentence. Scout AI plans the tests, runs them in a real browser and explains every failure, across UI, API, performance and accessibility.</p>
+    <div class="ctas ib" data-ib="buttons" data-check="button"><a class="btn g big" id="heroCta" href="#cta">Book a demo</a><a class="btn o big" href="#how">See how it works</a></div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <span class="vd-ic" aria-hidden="true"></span><span class="vd-t" id="verdictText">Scout checked this hero: 4 of 4 checks passed</span>
+      <button class="vd-replay" id="replay" type="button">Replay</button>
+    </div>
+    <div class="hwin-wrap">
+      <figure class="win hwin ib" data-ib="img" data-check="alt">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dev.innotest.ai</span></div>
+        <img src="shots/scout.jpg" width="2940" height="1412" alt="The Scout AI screen in Innotest, asking “What is your objective today?” with a one-sentence test objective typed in">
+      </figure>
+    </div>
+  </div>
+  <svg class="cursor" id="cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z" fill="#101513" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</header>
+
+<!-- 02 LOGOS (placeholder company names) -->
+<section class="logos" aria-label="Teams using Innotest">
+  <p class="mono-l">Teams shipping with Innotest</p>
+  <div class="lrow" aria-hidden="true"><div class="ltrack">
+    <span>Northwind</span><span>Contoso</span><span>Fabrikam</span><span>Tailspin</span><span>Litware</span><span>Adatum</span><span>Wingtip</span>
+    <span>Northwind</span><span>Contoso</span><span>Fabrikam</span><span>Tailspin</span><span>Litware</span><span>Adatum</span><span>Wingtip</span>
+  </div></div>
+  <p class="sr">Placeholder customer names</p>
+</section>
+
+<!-- 03 METRICS -->
+<section class="metrics" id="metrics" aria-labelledby="mt-h">
+  <div class="wrap">
+    <div class="shead">
+      <p class="mono-l">Results</p>
+      <h2 class="h2" id="mt-h">What changes when tests write themselves</h2>
+    </div>
+    <div class="mgrid">
+      <div class="mcell reveal"><span class="spec">metric/01</span><b><span data-count="40">40</span>%</b><em>QA cost reduction</em><p>Less time and spend on writing and fixing test scripts each release.</p></div>
+      <div class="mcell reveal" style="--d:80ms"><span class="spec">metric/02</span><b><span data-count="2">2</span>×</b><em>Release velocity</em><p>More releases a month, because regression runs stop being the bottleneck.</p></div>
+      <div class="mcell reveal" style="--d:160ms"><span class="spec">metric/03</span><b><span data-count="30">30</span>%</b><em>Faster time to market</em><p>A shorter cycle from finished feature to production.</p></div>
+      <div class="mcell reveal" style="--d:240ms"><span class="spec">metric/04</span><b><span data-count="10">10</span> h</b><em>Team productivity</em><p>Saved per tester each week, moved from upkeep to new coverage.</p></div>
+    </div>
+    <p class="foot-note"><span class="tag">Illustrative</span> Example figures for this prototype. Replace them with measured customer results before launch.</p>
+  </div>
+</section>
+
+<!-- 04 HOW IT WORKS: a scroll-scrubbed film of one real Scout run on the Innotest sign-in page -->
+<section class="how pin" id="how" aria-labelledby="how-h"><div class="stick">
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <p class="mono-l">How it works</p>
+      <h2 class="h2" id="how-h">From one sentence to a full report</h2>
+      <p class="mcap" id="mcap" aria-hidden="true"><b>Describe</b> · Type the objective in plain words, or record it.</p>
+      <ol class="chaps" id="chaps">
+        <li class="on"><b>01</b><span><strong>Describe</strong>Type the objective in plain words, or record it.</span></li>
+        <li><b>02</b><span><strong>Plan</strong>Scout explores the page and writes test scenarios for you to approve.</span></li>
+        <li><b>03</b><span><strong>Author</strong>Each scenario becomes test cases with clear, editable steps.</span></li>
+        <li><b>04</b><span><strong>Run</strong>Tests run in a real browser you can watch live.</span></li>
+        <li><b>05</b><span><strong>Explain</strong>Results, timing and a root cause for every failure.</span></li>
+      </ol>
+      <p class="note">Real screens from one Scout run on the Innotest sign-in page.</p>
+    </div>
+    <div class="hfilm">
+      <figure class="win fwin">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>dev.innotest.ai</span></div>
+        <div class="fscreens">
+          <img class="on" src="shots/scout.jpg" width="2940" height="1412" alt="Scout AI objective screen with the sign-in test described in one sentence">
+          <img src="shots/scenarios.jpg" width="2940" height="1412" alt="Planning: six test scenarios generated for the sign-in page, waiting for approval" loading="lazy">
+          <img src="shots/testcases.jpg" width="2940" height="1412" alt="Authoring: test case TC-SIGN-IN-FORM-E2E-001 with numbered steps" loading="lazy">
+          <img src="shots/run.jpg" width="2940" height="1412" alt="Executing: run RUN-7B740B87 with 10 passed and 6 failed test cases and a live browser preview" loading="lazy">
+          <img src="shots/analysis.jpg" width="2940" height="1412" alt="Analytics: 16 test cases, 10 passed, 6 failed, a 33% scenario pass rate and a 2m 50s run" loading="lazy">
+          <div class="hl" id="hl" aria-hidden="true"><i class="h1c"></i><i class="h2c"></i><i class="h3c"></i><i class="h4c"></i><span id="hlT">One-sentence objective</span></div>
+        </div>
+      </figure>
+      <div class="scrub" aria-hidden="true">
+        <div class="sbar" id="sbar"><i style="--w:0"></i><i style="--w:0"></i><i style="--w:0"></i><i style="--w:0"></i><i style="--w:0"></i></div>
+        <div class="slab"><span id="stime">0:00</span><span>Describe · Plan · Author · Run · Explain</span><span>2:49</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 MODULES -->
+<section class="mods" id="modules" aria-labelledby="mod-h">
+  <div class="wrap">
+    <div class="shead row">
+      <div><p class="mono-l">Platform</p><h2 class="h2" id="mod-h">One workspace, six kinds of testing</h2></div>
+      <p class="lead">Scout AI works alongside five testing tools, so a release gets one report instead of four.</p>
+    </div>
+    <div class="bento">
+      <article class="tile scout reveal">
+        <div class="tmedia soft"><img src="stills/scout-alpha.png" width="1800" height="1520" alt="Scout AI, the Innotest testing agent" loading="lazy"></div>
+        <div class="ttxt"><span class="spec">module/01</span><h3>Scout AI</h3><p>Plans, writes, runs and explains tests from one sentence.</p></div>
+      </article>
+      <article class="tile reveal" style="--d:60ms">
+        <div class="tmedia"><video src="videos/ui.mp4?v=2" poster="videos/ui.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Demo: Scout turns one sentence into scenarios and test steps for the Innotest sign-in page"></video></div>
+        <div class="ttxt"><span class="spec">module/02</span><h3>UI Testing</h3><p>End-to-end user flows and visual checks across browsers.</p></div>
+      </article>
+      <article class="tile reveal" style="--d:120ms">
+        <div class="tmedia"><video src="videos/api.mp4?v=2" poster="videos/api.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Demo (concept screens): sending a request to the sign-in API and checking the response"></video><span class="concept">Concept screens</span></div>
+        <div class="ttxt"><span class="spec">module/03</span><h3>API Testing</h3><p>REST and GraphQL endpoints, payloads and response schemas.</p></div>
+      </article>
+      <article class="tile reveal">
+        <div class="tmedia"><video src="videos/performance.mp4?v=2" poster="videos/performance.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Demo: a performance test of the Innotest sign-in page"></video></div>
+        <div class="ttxt"><span class="spec">module/04</span><h3>Performance Testing</h3><p>Load tests that find the bottleneck before your users do.</p></div>
+      </article>
+      <article class="tile reveal" style="--d:60ms">
+        <div class="tmedia"><video src="videos/realtime.mp4?v=2" poster="videos/realtime.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Demo: a live browser session where Scout tests the sign-in page step by step"></video></div>
+        <div class="ttxt"><span class="spec">module/05</span><h3>Real Time</h3><p>Live browser sessions to watch, record and debug a test.</p></div>
+      </article>
+      <article class="tile reveal" style="--d:120ms">
+        <div class="tmedia"><video src="videos/a11y.mp4?v=2" poster="videos/a11y.jpg?v=2" muted loop playsinline preload="metadata" aria-label="Demo (concept screens): a WCAG 2.2 AA scan of the sign-in page with a suggested fix"></video><span class="concept">Concept screens</span></div>
+        <div class="ttxt"><span class="spec">module/06</span><h3>Accessibility</h3><p>WCAG 2.2 checks for contrast, keyboard and screen readers.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 INTEGRATIONS -->
+<section class="ints" id="ints" aria-labelledby="int-h">
+  <div class="wrap">
+    <div class="shead center"><p class="mono-l">Integrations</p><h2 class="h2" id="int-h">Works where your team already works</h2></div>
+    <div class="board" id="board">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="icard reveal" data-side="l" data-row="1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="" width="28" height="28"><h3>Jira</h3><p>A story’s summary, acceptance criteria and comments become the test plan.</p></div>
+      <div class="icard reveal" data-side="l" data-row="2" style="--d:80ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="28" height="28"><h3>GitHub</h3><p>Scout reads linked repos and proposes a code fix on a new branch.</p></div>
+      <div class="hub"><svg width="30" height="34" viewBox="4 4 27 32" aria-hidden="true"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#101513"/></svg><b>Innotest</b></div>
+      <div class="icard reveal" data-side="r" data-row="1" style="--d:160ms"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg" alt="" width="28" height="28"><h3>Azure DevOps</h3><p>Import test cases and send a failed run back as a work item.</p></div>
+      <div class="icard reveal" data-side="r" data-row="2" style="--d:240ms"><span class="zmark" aria-hidden="true">Z</span><h3>Zephyr Scale</h3><p>Keep test cases in step with your test management.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TESTIMONIALS (placeholder quotes) as review comments, each marked resolved -->
+<section class="voices" id="voices" aria-labelledby="vo-h">
+  <div class="wrap">
+    <div class="shead row">
+      <div><p class="mono-l">Customers</p><h2 class="h2" id="vo-h">What teams say about Innotest</h2></div>
+      <div class="arrows"><button type="button" class="arr" id="vPrev" aria-label="Previous quotes">←</button><button type="button" class="arr" id="vNext" aria-label="Next quotes">→</button></div>
+    </div>
+  </div>
+  <div class="vtrack" id="vtrack" data-drag tabindex="0" role="group" aria-label="Customer quotes, scroll sideways">
+    <figure class="cmt"><div class="who"><span class="av">QA</span><b>QA Lead</b><span>Fintech platform</span></div><blockquote>We used to spend the first day of every sprint writing test scripts. Now we describe the flow in one sentence and the test cases are ready to review.</blockquote><span class="res">✓ Resolved</span></figure>
+    <figure class="cmt"><div class="who"><span class="av">EM</span><b>Engineering Manager</b><span>B2B SaaS company</span></div><blockquote>When a test fails, Innotest tells us why. The root cause and the suggested fix land in our tracker, so developers stop guessing.</blockquote><span class="res">✓ Resolved</span></figure>
+    <figure class="cmt"><div class="who"><span class="av">HQ</span><b>Head of Quality</b><span>E-commerce team</span></div><blockquote>UI, API, performance and accessibility in one workspace means one report for the release meeting instead of four.</blockquote><span class="res">✓ Resolved</span></figure>
+    <figure class="cmt"><div class="who"><span class="av">PM</span><b>Product Manager</b><span>Logistics software</span></div><blockquote>Scout reads the Jira story and its acceptance criteria, so our tests finally match what the product team asked for.</blockquote><span class="res">✓ Resolved</span></figure>
+    <figure class="cmt"><div class="who"><span class="av">PD</span><b>Product Designer</b><span>Health-tech startup</span></div><blockquote>Accessibility used to be a checklist at the very end. Now the WCAG scan runs with every release and points to the element to fix.</blockquote><span class="res">✓ Resolved</span></figure>
+  </div>
+</section>
+
+<!-- 08 FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap fgrid2">
+    <div class="fside"><p class="mono-l">FAQ</p><h2 class="h2" id="faq-h">Frequently asked questions</h2><p class="lead">Still wondering about something? We’ll walk you through Innotest on your own app.</p></div>
+    <div class="qa" id="qa">
+      <div class="q"><h3><button type="button" aria-expanded="true">What is Innotest?<i aria-hidden="true"></i></button></h3><div class="a"><p>An AI-powered testing platform. UI, API, performance, accessibility and real-time testing live in one workspace, and Scout AI plans, runs and explains the tests.</p></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false">How does Scout AI create tests?<i aria-hidden="true"></i></button></h3><div class="a"><p>Describe the objective in plain English, or record the flow by clicking through it. Scout explores the page, writes scenarios and test cases you can review, runs them in a real browser and analyses the results.</p></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false">Do I need to write code?<i aria-hidden="true"></i></button></h3><div class="a"><p>No. A test starts from a sentence or a recording. Engineers can still open every step, check it and change it.</p></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false">Which tools does it connect to?<i aria-hidden="true"></i></button></h3><div class="a"><p>Jira, GitHub, Azure DevOps and Zephyr Scale. You can also upload documents, such as requirements, for Scout to read.</p></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false">What happens when a test fails?<i aria-hidden="true"></i></button></h3><div class="a"><p>Every run keeps its logs, network calls, performance metrics and screenshots. Scout gives a root cause with a confidence score and a suggested fix, and can send it to Azure DevOps.</p></div></div>
+      <div class="q"><h3><button type="button" aria-expanded="false">Which standard does accessibility testing follow?<i aria-hidden="true"></i></button></h3><div class="a"><p>WCAG 2.2. It checks contrast, keyboard navigation and screen reader issues, and points to the element that needs fixing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CTA: the build motif closes the page -->
+<section class="cta" id="cta" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="cbox ib-static">
+      <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+      <h2 class="h2" id="cta-h">Describe your first test</h2>
+      <div class="prompt" aria-hidden="true"><span data-type="Verify the sign-in page: check the email and password fields and the forgot password link." data-delay="400"></span></div>
+      <div class="ctas"><a class="btn g big" href="#">Book a demo</a><a class="btn o big" href="#">Get started</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div class="fbrand"><a class="logo" href="#"><svg width="22" height="26" viewBox="4 4 27 32" aria-hidden="true"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#101513"/></svg>Innotest</a><p>AI-powered UI, API, performance and accessibility testing, from test creation to confident releases.</p></div>
+      <div><h4>Testing</h4><a href="#modules">Scout AI</a><a href="#modules">UI Testing</a><a href="#modules">API Testing</a><a href="#modules">Performance</a><a href="#modules">Accessibility</a></div>
+      <div><h4>Product</h4><a href="#how">How it works</a><a href="#ints">Integrations</a><a href="#voices">Customers</a><a href="#faq">FAQ</a></div>
+      <div><h4>Company</h4><a href="#">About us</a><a href="#">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="legal"><span>Innotest is a product of Innocito</span><span>© 2026 Innotest</span></div>
+  </div>
+</footer>
+
+<nav class="vswitch" aria-label="Prototype versions"><a href="v1-studio.html">Version 1</a><a href="v2-field.html">Version 2</a><a href="v3-flow.html">Version 3</a><a href="v4-orbit.html">Version 4</a><a class="on" href="v5-inspect.html" aria-current="page">Version 5</a><a href="v7-focus.html">Version 7</a></nav>
+
+<script src="shared/vendor/lenis.min.js"></script>
+<script src="shared/motion.js"></script>
+<script src="shared/v5.js?v=1"></script>
+</body>
+</html>

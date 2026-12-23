@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innotest — Variation A · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--bg:#fff;--ink:#0f110f;--mute:#5e625e;--faint:#9a9e9a;--line:#e7e8e4;--green:#017830;--gsoft:#e8f3ec;--coral:#d93f3f;--csoft:#fbecec;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+.wrap{width:min(1280px,calc(100vw - 80px));margin:0 auto}
+.mono{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+em{font-style:italic}
+.g{color:var(--green)} .c{color:var(--coral)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid transparent}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:6px;font:700 22px/1 'Plus Jakarta Sans',var(--sans);letter-spacing:-.02em}
+.links{display:flex;gap:36px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font:500 15px/1 var(--sans);transition:background .3s}
+.btn:hover{background:var(--green)}
+.btn.ghost{background:none;color:var(--ink);padding:0;height:auto;border-bottom:1px solid var(--ink);border-radius:0;padding-bottom:4px}
+.btn.ghost:hover{color:var(--green);border-color:var(--green)}
+
+/* hero */
+.hero{min-height:100vh;padding:150px 0 60px;display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{font:400 clamp(72px,9.4vw,140px)/.95 var(--serif);letter-spacing:-.025em;margin:28px 0 0}
+.hero h1 .line{display:block}
+.prompt{margin-top:56px;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:24px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;max-width:980px}
+.prompt .ptxt{font:italic 400 clamp(28px,3vw,44px)/1.1 var(--serif);min-height:1.1em}
+.prompt .key{font:500 12px/1 var(--mono);border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:var(--mute)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:48px}
+.hero .sub{max-width:520px;color:var(--mute);font-size:18px}
+.hero .ctas{display:flex;align-items:center;gap:32px}
+.scrollcue{margin-top:56px;display:flex;align-items:center;gap:12px}
+.scrollcue i{width:64px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;inset:0;background:var(--green);animation:cue 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cue{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+/* section heads */
+.shead{display:flex;justify-content:space-between;align-items:baseline;padding-top:120px}
+.chap{display:flex;gap:16px;align-items:baseline}
+.chap b{font:400 15px/1 var(--mono);color:var(--green)}
+
+/* 1 · sentence -> tests */
+#gen{height:360vh}
+#gen .stick{display:flex;flex-direction:column}
+#gen .stage{position:relative;flex:1}
+.sentence{position:absolute;left:50%;top:44%;width:max-content;max-width:90vw;transform-origin:50% 50%;font:400 clamp(44px,5.4vw,80px)/1.1 var(--serif);letter-spacing:-.015em;text-align:center}
+.hl{position:relative;display:inline-block}
+.hl::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:3px;background:var(--green);transform:scaleX(var(--u,0));transform-origin:0 50%}
+.hl .tag{position:absolute;left:0;top:-1.5em;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);opacity:var(--u,0);white-space:nowrap}
+.cases{position:absolute;left:0;right:0;top:30%;display:grid;grid-template-columns:1fr 300px;gap:60px}
+.case{display:grid;grid-template-columns:90px 1fr 130px 70px;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 30px))}
+.case:last-child{border-bottom:1px solid var(--line)}
+.case .t{font:400 32px/1.15 var(--serif)}
+.pill{justify-self:start;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.pill.pos{color:var(--green);border-color:#bcdcc8}.pill.neg{color:var(--coral);border-color:#efc4c4}
+.bigcount{align-self:start;opacity:var(--o,0)}
+.bigcount .n{font:400 220px/.8 var(--serif);letter-spacing:-.04em}
+.bigcount p{margin:20px 0 0;color:var(--mute);max-width:260px}
+
+/* 2 · horizontal run */
+#run{height:460vh}
+#run .stick{display:flex;flex-direction:column}
+.track{display:flex;gap:0;padding-left:max(40px,calc((100vw - 1280px)/2));flex:1;align-items:center;will-change:transform}
+.panel{flex:0 0 min(1120px,86vw);height:68vh;display:grid;grid-template-columns:340px 1fr;gap:64px;padding-right:120px;border-right:1px solid var(--line);margin-right:120px}
+.panel:last-child{border-right:0}
+.panel .num{font:italic 400 200px/.8 var(--serif);color:var(--green)}
+.panel h3{font:400 54px/1.02 var(--serif);letter-spacing:-.015em;margin:28px 0 18px}
+.panel p{color:var(--mute);margin:0;max-width:330px}
+.viz{align-self:center;border-top:1px solid var(--ink)}
+.vrow{display:grid;grid-template-columns:28px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+.vrow .k{font:500 12px/1 var(--mono);color:var(--faint)}
+.vrow .sel{font:400 13px/1 var(--mono);color:var(--faint)}
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;width:220px}
+.bar i{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--b,0));transform-origin:0 50%}
+.st{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--sans);border:1px solid var(--line);color:transparent;transition:.3s}
+.st.ok{background:var(--green);border-color:var(--green);color:#fff}.st.ko{background:var(--coral);border-color:var(--coral);color:#fff}
+.score{font:400 120px/.9 var(--serif);letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:500 12px/1 var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0 0 48px}
+.rail div{border-top:1px solid var(--line);padding-top:14px;position:relative}
+.rail div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:calc(var(--f,0) * 100%);background:var(--ink)}
+
+/* 3 · root cause */
+#why{height:300vh}
+#why .stick{display:flex;flex-direction:column}
+.whygrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.whygrid h2{font:400 clamp(56px,6vw,92px)/.98 var(--serif);letter-spacing:-.02em;margin:0}
+.fail{border:1px solid var(--line);border-radius:16px;padding:28px}
+.fail .top{display:flex;align-items:center;gap:12px;font:400 26px/1.2 var(--serif)}
+.fail .meta{margin:8px 0 22px 36px;font:500 12px/1 var(--mono);color:var(--faint)}
+.cause{font:400 26px/1.35 var(--serif);margin:0 0 22px}
+.cause span{opacity:calc(.14 + var(--r,0) * .86);transition:opacity .2s}
+.diff{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:400 13.5px/1.9 var(--mono)}
+.diff div{padding:0 16px;white-space:pre}
+.diff .m{background:var(--csoft);color:#8f2424}.diff .p{background:var(--gsoft);color:#045c26}
+.acts{display:flex;gap:10px;margin-top:20px;align-items:center}
+.sbtn{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 14px/40px var(--sans)}
+.sbtn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rerun{display:flex;align-items:center;gap:12px;margin-top:22px;font:400 22px/1 var(--serif);opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 14px))}
+
+/* 4 · modules drag */
+.mods{padding:140px 0 120px}
+.mods h2,.ints h2,.cta h2{font:400 clamp(56px,6.4vw,100px)/.98 var(--serif);letter-spacing:-.02em;margin:24px 0 0}
+.strip{display:flex;gap:0;margin-top:64px;padding:0 max(40px,calc((100vw - 1280px)/2));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mod{flex:0 0 440px;padding:36px 40px 40px 0;margin-right:40px;border-right:1px solid var(--line);min-height:380px;display:flex;flex-direction:column}
+.mod .nm{font:400 76px/.95 var(--serif);letter-spacing:-.02em;margin:auto 0 18px;transition:transform .6s cubic-bezier(.2,.75,0,1),color .3s}
+.mod:hover .nm{transform:translateX(12px);color:var(--green)}
+.mod p{color:var(--mute);margin:0;max-width:340px}
+.mod .soon{font:500 11px/1 var(--mono);color:var(--faint);margin-top:14px;letter-spacing:.08em;text-transform:uppercase}
+.dragcur{position:fixed;left:0;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 12px/1 var(--mono);letter-spacing:.08em;pointer-events:none;z-index:60;transform:scale(0);transition:transform .35s cubic-bezier(.2,.75,0,1)}
+.dragcur.on{transform:scale(1)}
+
+/* 5 · integrations */
+.ints{padding:80px 0 120px}
+.irow{display:grid;grid-template-columns:320px 1fr 60px;gap:40px;align-items:center;padding:34px 0;border-top:1px solid var(--line);transition:padding .5s cubic-bezier(.2,.75,0,1)}
+.irow:last-child{border-bottom:1px solid var(--line)}
+.irow .nm{font:400 48px/1 var(--serif)}
+.irow p{margin:0;color:var(--mute);max-width:560px}
+.irow .ar{justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.4s}
+.irow:hover{padding-left:20px}
+.irow:hover .ar{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 6 · cta + footer */
+.cta{padding:120px 0 140px;text-align:center}
+.cta h2{margin:0 auto}
+.cta .prompt{margin:56px auto 0;text-align:left}
+.cta .prompt input{all:unset;font:italic 400 clamp(28px,3vw,44px)/1.1 var(--serif);width:100%}
+.cta .prompt input::placeholder{color:#c7c9c4}
+.cta .go{margin-top:40px}
+.cta .reply{margin-top:22px;height:22px}
+footer{border-top:1px solid var(--line);padding:64px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fgrid h4{margin:0 0 16px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.fgrid a:not(.logo){display:block;color:var(--mute);margin:0 0 10px;font-size:15px}
+.fgrid a:hover{color:var(--ink)}
+.giant{font:400 22vw/.78 var(--serif);letter-spacing:-.05em;margin:60px 0 -3vw;white-space:nowrap}
+.legal{display:flex;justify-content:space-between;padding:22px 0 28px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);position:relative;background:#fff}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg width="28" height="32" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#0f110f"/></svg>Innotest</a>
+  <div class="links"><a href="#">Platform</a><a href="#">Testing</a><a href="#">AI</a><a href="#">Capabilities</a><a href="#">Resources</a></div>
+  <a class="btn" href="#">Start a Project</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div>
+    <div class="mono reveal">Scout AI &nbsp;·&nbsp; AI-powered UI, API &amp; performance testing</div>
+    <h1>
+      <span class="line" data-split data-depth="-6">Write one sentence.</span>
+      <span class="line" data-split data-depth="10"><em class="g">Scout</em> tests the rest.</span>
+    </h1>
+    <div class="prompt reveal" style="--d:500ms">
+      <span class="mono">Describe</span>
+      <span class="ptxt" data-type="Verify a guest can check out with a saved card" data-delay="1300"></span>
+      <span class="key">↵ Run</span>
+    </div>
+  </div>
+  <div>
+    <div class="row">
+      <p class="sub reveal" style="--d:700ms">Describe it, record it, or import it from Jira or your repository. Scout AI plans, writes, runs and analyses the tests, then tells you what broke and why.</p>
+      <div class="ctas reveal" style="--d:850ms"><a class="btn" href="#">Get Started</a><a class="btn ghost" href="#mods">Explore modules</a></div>
+    </div>
+    <div class="scrollcue mono"><i></i>Scroll to watch Scout work</div>
+  </div>
+</header>
+
+<!-- 1 · GENERATE -->
+<section id="gen" class="pin"><div class="stick">
+  <div class="wrap shead"><div class="chap"><b>01</b><span class="mono">Describe → Generate</span></div><span class="mono">Scout reads intent, not just words</span></div>
+  <div class="wrap stage">
+    <div class="sentence" id="sent">Verify <span class="hl" id="h1"><span class="tag">who</span>a guest</span> can <span class="hl" id="h2"><span class="tag">flow</span>check out</span> with <span class="hl" id="h3"><span class="tag">data</span>a saved card</span></div>
+    <div class="cases" id="cases">
+      <div>
+        <div class="case"><span class="mono">TC-001</span><span class="t">Guest checks out with a saved card</span><span class="pill pos">Positive</span><span class="mono">High</span></div>
+        <div class="case"><span class="mono">TC-002</span><span class="t">Guest checks out with a new card</span><span class="pill pos">Positive</span><span class="mono">High</span></div>
+        <div class="case"><span class="mono">TC-003</span><span class="t">Declined payment shows a clear error</span><span class="pill neg">Negative</span><span class="mono">High</span></div>
+        <div class="case"><span class="mono">TC-004</span><span class="t">Expired card shows an inline error</span><span class="pill neg">Negative</span><span class="mono">Med</span></div>
+        <div class="case"><span class="mono">TC-005</span><span class="t">Minimum order value is enforced</span><span class="pill">Boundary</span><span class="mono">Med</span></div>
+      </div>
+      <div class="bigcount" id="bigc"><div class="n" id="cnum">0</div><p>test cases from one sentence. Review, edit and save them before anything runs.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 · RUN (side scroll) -->
+<section id="run" class="pin"><div class="stick">
+  <div class="wrap shead"><div class="chap"><b>02</b><span class="mono">Plan → Author → Run → Analyse</span></div><span class="mono">Keep scrolling · it moves sideways</span></div>
+  <div class="track" id="track">
+    <article class="panel">
+      <div><div class="num">i.</div><h3>It looks at your app first.</h3><p>Scout opens the URL you gave it and maps the page: forms, fields, buttons and states.</p></div>
+      <div class="viz" data-depth="8">
+        <div class="vrow"><span class="k">URL</span><span>/checkout</span><span class="sel">desktop browser</span></div>
+        <div class="vrow"><span class="k">01</span><span>Shipping form</span><span class="sel">6 fields</span></div>
+        <div class="vrow"><span class="k">02</span><span>Payment</span><span class="sel">saved cards · new card</span></div>
+        <div class="vrow"><span class="k">03</span><span>Order summary</span><span class="sel">minimum order rule</span></div>
+        <div class="vrow"><span class="k">04</span><span>Place order</span><span class="sel">button</span></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div><div class="num">ii.</div><h3>Then it writes the steps.</h3><p>Every test becomes steps you can read and edit, in plain English.</p></div>
+      <div class="viz" data-depth="8">
+        <div class="vrow"><span class="k">1</span><span>Open the checkout page as a guest</span><span class="sel">navigate</span></div>
+        <div class="vrow"><span class="k">2</span><span>Choose the saved card ending 4242</span><span class="sel">click</span></div>
+        <div class="vrow"><span class="k">3</span><span>Place the order</span><span class="sel">click</span></div>
+        <div class="vrow"><span class="k">4</span><span>Expect “Order confirmed”</span><span class="sel">assert</span></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div><div class="num">iii.</div><h3>It runs them in a real browser.</h3><p>Live preview, logs, network, performance metrics and a screenshot gallery for every run.</p>
+        <div class="chips"><span class="chip">Chromium</span><span class="chip">1280 × 720</span><span class="chip">Logs</span><span class="chip">Network</span><span class="chip">Gallery</span></div></div>
+      <div class="viz" data-depth="8" id="runviz">
+        <div class="vrow"><span class="k">001</span><span>Saved card checkout</span><span style="display:flex;gap:16px;align-items:center"><span class="bar"><i></i></span><span class="st">✓</span></span></div>
+        <div class="vrow"><span class="k">002</span><span>New card checkout</span><span style="display:flex;gap:16px;align-items:center"><span class="bar"><i></i></span><span class="st">✓</span></span></div>
+        <div class="vrow"><span class="k">003</span><span>Declined payment</span><span style="display:flex;gap:16px;align-items:center"><span class="bar"><i></i></span><span class="st">✓</span></span></div>
+        <div class="vrow"><span class="k">004</span><span>Expired card</span><span style="display:flex;gap:16px;align-items:center"><span class="bar"><i></i></span><span class="st" data-fail>✕</span></span></div>
+        <div class="vrow"><span class="k">005</span><span>Minimum order value</span><span style="display:flex;gap:16px;align-items:center"><span class="bar"><i></i></span><span class="st">✓</span></span></div>
+      </div>
+    </article>
+    <article class="panel">
+      <div><div class="num">iv.</div><h3>And reads the result for you.</h3><p>Pass or fail is the start. Scout looks into every failure before you do.</p></div>
+      <div class="viz" style="border:0" data-depth="12">
+        <div class="score"><span class="g">4</span> passed</div>
+        <div class="score"><span class="c">1</span> failed</div>
+        <div class="mono" style="margin-top:28px">Run #13 · 2m 24s · Chromium</div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap rail mono" id="rail"><div>Plan</div><div>Author</div><div>Run</div><div>Analyse</div></div>
+</div></section>
+
+<!-- 3 · WHY -->
+<section id="why" class="pin"><div class="stick">
+  <div class="wrap shead"><div class="chap"><b>03</b><span class="mono">Analyse → Resolve</span></div><span class="mono">Root cause, in plain words</span></div>
+  <div class="wrap whygrid">
+    <h2 data-split>It doesn’t just fail. It tells you <em class="c">why.</em></h2>
+    <div class="fail">
+      <div class="top"><span class="st ko">✕</span>Expired card shows an inline error</div>
+      <div class="meta">TC-004 · Chromium · Staging</div>
+      <div class="mono" style="margin-bottom:10px">Potential root cause</div>
+      <p class="cause" id="cause"><span>The expiry check compares the card date</span> <span>against a stale value, so expired cards</span> <span>pass client-side validation</span> <span>and no inline error is shown.</span></p>
+      <div class="diff">
+        <div>function validateCard(card) {</div>
+        <div class="m">-  if (card.expiry &lt; CACHED_DATE) return true;</div>
+        <div class="p">+  if (isExpired(card.expiry)) {</div>
+        <div class="p">+    showInlineError("Card has expired"); return false;</div>
+        <div class="p">+  }</div>
+      </div>
+      <div class="acts"><span class="sbtn">Raise bug in Jira</span><span class="sbtn dark">Generate fix</span><span class="mono" style="margin-left:auto">AI-assisted · review first</span></div>
+      <div class="rerun" id="rerun"><span class="st ok">✓</span>Run again — 5 of 5 passed</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 · MODULES -->
+<section class="mods" id="mods">
+  <div class="wrap"><div class="chap"><b class="mono" style="color:var(--green)">04</b><span class="mono">Testing modules</span></div>
+    <h2 data-split>Every kind of test. <em>One place.</em></h2></div>
+  <div class="strip" data-drag id="strip">
+    <div class="mod"><span class="mono">01</span><div class="nm">Scout AI</div><p>Describe your test scenario, and Scout AI generates and runs the test cases.</p></div>
+    <div class="mod"><span class="mono">02</span><div class="nm">UI</div><p>Author, inspect and automate end-to-end user flows across browsers.</p></div>
+    <div class="mod"><span class="mono">03</span><div class="nm">API</div><p>Test REST and GraphQL endpoints, payloads and response schemas.</p></div>
+    <div class="mod"><span class="mono">04</span><div class="nm">Performance</div><p>Simulate high traffic to find latency, bottlenecks and limits.</p></div>
+    <div class="mod"><span class="mono">05</span><div class="nm">Real Time</div><p>Live browser sessions to record actions, inspect the DOM and debug.</p></div>
+    <div class="mod"><span class="mono">06</span><div class="nm">Accessibility</div><p>Audit against WCAG for contrast, keyboard and screen reader issues.</p></div>
+  </div>
+</section>
+<div class="dragcur" id="dragcur">DRAG</div>
+
+<!-- 5 · INTEGRATIONS -->
+<section class="ints wrap">
+  <div class="chap"><b class="mono" style="color:var(--green)">05</b><span class="mono">Integrations</span></div>
+  <h2 data-split>Starts where your work <em>already lives.</em></h2>
+  <div style="margin-top:56px">
+    <div class="irow reveal"><div class="nm">Jira</div><p>A story’s summary, description, acceptance criteria and comments become the test plan.</p><span class="ar">→</span></div>
+    <div class="irow reveal" style="--d:100ms"><div class="nm">GitHub</div><p>Import the objective from your repository and raise what Scout finds where your code lives.</p><span class="ar">→</span></div>
+    <div class="irow reveal" style="--d:200ms"><div class="nm">Azure DevOps</div><p>Generate new tests from existing Azure DevOps test cases, and push reviewed ones to Azure Test Plans.</p><span class="ar">→</span></div>
+  </div>
+</section>
+
+<!-- 6 · CTA -->
+<section class="cta wrap">
+  <div class="mono">Try it</div>
+  <h2 data-split style="margin-top:24px">Describe your <em class="g">first test.</em></h2>
+  <label class="prompt" style="max-width:860px"><span class="mono">Describe</span><input id="try" placeholder="Sign in with valid credentials"><span class="key">↵ Run</span></label>
+  <div class="mono reply" id="reply"></div>
+  <a class="btn go" href="#">Get Started</a>
+</section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><a class="logo" href="#" style="color:var(--ink)"><svg width="28" height="32" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#0f110f"/></svg>Innotest</a>
+      <p style="color:var(--mute);max-width:300px;margin-top:18px">AI-powered UI, API and performance testing, from test creation to confident releases.</p></div>
+    <div><h4>Testing</h4><a href="#">UI Testing</a><a href="#">API Testing</a><a href="#">Performance Testing</a><a href="#">Scout AI</a></div>
+    <div><h4>Capabilities</h4><a href="#">Test Data Management</a><a href="#">Planning &amp; Scheduling</a><a href="#">Parallel Execution</a><a href="#">Reporting</a></div>
+    <div><h4>Company</h4><a href="#">About Us</a><a href="#">Contact</a><a href="#">Documentation</a><a href="#">FAQs</a></div>
+  </div>
+  <div class="wrap giant" data-depth="-14">Innotest</div>
+  <div class="wrap legal"><span>Innotest is a product of Innocito.</span><span>© 2026 InnoTest. All rights reserved.</span></div>
+</footer>
+
+<div class="vswitch"><a class="on" href="a-editorial.html">A · Editorial</a><a href="b-blueprint.html">B · Blueprint</a><a href="c-fluid.html">C · Fluid</a></div>
+
+<script src="shared/motion.js"></script>
+<script>
+const {seg,ease,easeIO,pin} = M;
+/* 01 generate */
+const sent=document.getElementById('sent'), hs=[...document.querySelectorAll('#gen .hl')], cases=[...document.querySelectorAll('#gen .case')], bigc=document.getElementById('bigc'), cnum=document.getElementById('cnum');
+pin(document.getElementById('gen'), p=>{
+  hs.forEach((h,i)=>h.style.setProperty('--u', ease(seg(p,.04+i*.07,.14+i*.07))));
+  const up=easeIO(seg(p,.3,.46));
+  sent.style.transform=`translate(-50%,-50%) translateY(${-up*30}vh) scale(${1-up*.5})`;
+  cases.forEach((c,i)=>c.style.setProperty('--o', ease(seg(p,.44+i*.07,.54+i*.07))));
+  const k=seg(p,.44,.86); bigc.style.setProperty('--o',ease(seg(p,.42,.5))); cnum.textContent=Math.round(k*5);
+});
+/* 02 run, sideways */
+const track=document.getElementById('track'), rail=[...document.querySelectorAll('#rail div')], bars=[...document.querySelectorAll('#runviz .bar i')], sts=[...document.querySelectorAll('#runviz .st')];
+pin(document.getElementById('run'), p=>{
+  const max=track.scrollWidth-innerWidth+80; track.style.transform=`translate3d(${-easeIO(p)*max}px,0,0)`;
+  rail.forEach((r,i)=>r.style.setProperty('--f', seg(p,i*.25,(i+1)*.25)));
+  const runP=seg(p,.38,.6);
+  bars.forEach((b,i)=>{ const v=seg(runP,i*.12,i*.12+.45); b.style.setProperty('--b',v); sts[i].classList.toggle(sts[i].hasAttribute('data-fail')?'ko':'ok', v>=1); });
+});
+/* 03 why */
+const cl=[...document.querySelectorAll('#cause span')], rr=document.getElementById('rerun');
+pin(document.getElementById('why'), p=>{
+  cl.forEach((s,i)=>s.style.setProperty('--r', seg(p,.08+i*.12,.2+i*.12)));
+  rr.style.setProperty('--o', ease(seg(p,.72,.86)));
+});
+/* drag cursor on modules */
+const strip=document.getElementById('strip'), dc=document.getElementById('dragcur');
+strip.addEventListener('pointerenter',()=>dc.classList.add('on')); strip.addEventListener('pointerleave',()=>dc.classList.remove('on'));
+addEventListener('pointermove',e=>{dc.style.left=e.clientX+'px';dc.style.top=e.clientY+'px';});
+/* cta: real input */
+document.getElementById('try').addEventListener('keydown',e=>{ if(e.key!=='Enter')return; const r=document.getElementById('reply'); const steps=['Scout is reading your objective…','Planning scenarios…','Ready to review your test cases']; let i=0; r.textContent=steps[0]; const t=setInterval(()=>{ if(++i>=steps.length){clearInterval(t);return;} r.textContent=steps[i]; },1100); });
+</script>
+</body>
+</html>

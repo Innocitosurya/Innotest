@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innotest — Version 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/white.css">
+<style>
+/* Variation 2 type: Open Sans throughout */
+:root{--sans:'Open Sans',system-ui,sans-serif;--hfont:'Open Sans',system-ui,sans-serif}
+.sh h2,.cgrid h2,.ctab h2,.H{font-weight:700!important;letter-spacing:-.035em!important}
+.mcard h3,.card h3,.way h3,.cap h3,.wtext h3,.rph b{font-weight:600!important;letter-spacing:-.02em!important}
+.btn{font-weight:600}
+#matrix{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+main{position:relative;z-index:1}
+main>section:not(#hero),main>footer{background:#fff}
+main>section.ints{background:var(--soft)}
+main>#scout{background:var(--soft)}
+#hero{height:320vh}
+.htext{position:absolute;left:0;right:0;top:15vh;text-align:center}
+.htext h1{font:700 clamp(48px,5.6vw,84px)/1.04 var(--sans);letter-spacing:-.04em;margin:22px 0 18px}
+.htext h1 em{color:var(--green);font-style:normal}
+.htext p{max-width:600px;margin:0 auto 30px;color:var(--body);font-size:18px}
+.htext .ctas{justify-content:center}
+.legend{position:absolute;left:40px;bottom:28px;display:flex;gap:18px;align-items:center;font:500 12px/1 var(--sans);color:var(--body);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:9px 14px;opacity:0;transition:opacity .6s}
+.legend.in{opacity:1}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.win{position:absolute;left:50%;top:0;width:min(1000px,86vw);transform-origin:50% 0;transform:translate(-50%,100vh);background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);will-change:transform}
+#hero .stick{perspective:1800px}
+.wbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#fafbfa;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#e1e6e3}
+.wbar span{margin-left:8px;font:400 11.5px/1 var(--mono);color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.wshots{position:relative;height:440px;background:#fff;overflow:hidden}
+.wshots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transform:scale(1.03);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.75,0,1)}
+.wshots img.on{opacity:1;transform:none}
+.wstage{margin-left:auto;font:500 11.5px/1 var(--sans);font-style:normal;color:var(--green);background:var(--mint);padding:6px 10px;border-radius:999px}
+.wcap{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--body);background:#fafbfa}
+.wcap i{width:7px;height:7px;border-radius:50%;background:var(--green2)}
+.wside{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;color:var(--body);display:flex;flex-direction:column;gap:2px}
+.wside div{padding:8px 10px;border-radius:7px;transition:.3s}.wside .on{background:var(--mint);color:var(--green);font-weight:500}
+.panes{position:relative}
+.pane{position:absolute;inset:0;padding:24px 28px;transition:opacity .5s,transform .6s cubic-bezier(.2,.75,0,1)}
+.pane.off{opacity:0;transform:translateY(10px);pointer-events:none}
+.pane h4{font:500 18px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 4px}
+.pane h4 b{color:var(--green);font-weight:500}
+.pane .sub{font-size:12.5px;color:var(--mute);margin:0 0 16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:118px;transition:border-color .3s,background .3s}
+.mod .ic{width:30px;height:30px;border-radius:8px;background:var(--mint);display:grid;place-items:center}
+.mod b{font:500 13.5px/1.2 var(--sans)}
+.mod span{font-size:11.5px;color:var(--body);line-height:1.4}
+.mod em{font:500 11.5px/1 var(--sans);font-style:normal;color:var(--green);margin-top:auto}
+.mod.hl{border-color:var(--green);background:#f7fcf9}
+.prompt{border:1.25px solid rgba(1,120,48,.5);border-radius:12px;padding:12px}
+.field{background:var(--soft);border-radius:9px;padding:12px;font:500 14.5px/1.4 var(--sans);min-height:46px}
+.field .t::after{content:"";display:inline-block;width:2px;height:1em;background:var(--green);margin-left:2px;vertical-align:-.15em;animation:caret 1s steps(1) infinite}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.runs{margin-top:14px}
+.rr{display:grid;grid-template-columns:58px 1fr 120px 64px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.rr .k{font:500 10.5px/1 var(--mono);color:var(--mute)}
+.rr .s{font:500 11px/1 var(--sans);text-align:right;color:var(--mute)}
+.rr .s.ok{color:var(--green)}.rr .s.ko{color:var(--coral)}
+.verdict{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:#fdecea;color:#9b2c25;font-size:12.5px;transition:.4s}
+.verdict.ok{background:var(--mint);color:#045c26}
+</style>
+<link rel="stylesheet" href="shared/fit.css?v=2">
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg width="26" height="30" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#101513"/></svg>Innotest</a>
+  <div class="links"><a href="#">Platform</a><a href="#">Testing</a><a href="#">AI</a><a href="#">Capabilities</a><a href="#">Resources</a></div>
+  <div class="navr"><a class="btn t" href="#">Sign in</a><a class="btn g" href="#">Start a Project</a></div>
+</div></nav>
+
+<main id="main">
+<section id="hero" class="pin"><div class="stick">
+  <div class="htext wrap" id="htext">
+    <span class="eyebrow reveal"><i></i>AI-powered software testing platform</span>
+    <h1 data-split>Every software test, <em>in one place.</em></h1>
+    <p class="reveal" style="--d:300ms">UI, API, performance, accessibility and real-time testing on one platform, with Scout AI to plan, run and explain your tests.</p>
+    <div class="ctas reveal" style="--d:450ms"><a class="btn g" href="#">Get Started</a><a class="btn o" href="#mods">Explore modules</a></div>
+  </div>
+  <div class="legend" id="legend"><span>Each tile is a test</span><span><i style="background:#d5ecdf"></i>Passed</span><span><i style="background:#e5534b"></i>Failed</span><span><i style="background:#e7ece9"></i>Not run yet</span></div>
+  <div class="win" id="win">
+    <div class="wbar"><i></i><i></i><i></i><span id="url">app.innotest.ai/home</span><em class="wstage" id="wstage">Home</em></div>
+    <div class="wshots" id="wshots">
+      <img src="shots/home.jpg" alt="Innotest home with six testing modules" class="on">
+      <img src="shots/scout.jpg" alt="Scout AI objective screen">
+      <img src="shots/run.jpg" alt="Scout running the sign-in tests in a real browser" style="object-position:0 0">
+      <img src="shots/analysis.jpg" alt="Run analysis" style="object-position:0 0">
+    </div>
+    <div class="wcap"><i></i><span id="wcap">The Innotest home: six testing modules in one workspace</span></div>
+  </div>
+</div></section>
+<!--#SHARED-->
+</main>
+<div class="vswitch"><a href="v1-studio.html">Version 1</a><a class="on" href="v2-field.html">Version 2</a><a href="v3-flow.html">Version 3</a><a href="v4-orbit.html">Version 4</a><a href="v5-inspect.html">Version 5</a><a href="v7-focus.html">Version 7</a></div>
+
+<script src="shared/vendor/motion.js"></script>
+<script src="shared/sections.js?v=2"></script>
+<script src="shared/motion.js"></script>
+<script src="shared/test-matrix.js"></script>
+<script>
+const {seg,ease,easeIO,pin,lerp}=M;
+SECTIONS_WIRE();
+const mx=TestMatrix(document.getElementById('matrix'),{wave:0,fix:0});
+const S={wave:0,fix:0,cam:0};
+const win=document.getElementById('win'), htext=document.getElementById('htext'), legend=document.getElementById('legend');
+const shots=[...document.querySelectorAll('#wshots img')], url=document.getElementById('url'), wstage=document.getElementById('wstage'), wcap=document.getElementById('wcap');
+const stages=[
+  ['app.innotest.ai/home','Home','The Innotest home: six testing modules in one workspace'],
+  ['app.innotest.ai/scout','Scout AI','Scout AI: “Verify the Innotest sign-in page…” in plain English'],
+  ['app.innotest.ai/runs','Running','Scout runs 16 test cases on the Innotest sign-in page in a real browser'],
+  ['app.innotest.ai/analysis','Analysis','Run analysis: 10 passed, 6 failed, each failure with a root cause']];
+pin(document.getElementById('hero'), p=>{
+  /* first scroll: the mockup starts under the CTAs (never overlapping them), then scales up, flattens and lifts into place */
+  const rise=easeIO(seg(p,0,.22));
+  const startY=htext.offsetTop+htext.offsetHeight+44, endY=Math.max(84,(innerHeight-win.offsetHeight)/2);
+  const y=lerp(startY,endY,rise), sc=lerp(.78,1,rise), tilt=lerp(16,0,rise);
+  win.style.transform=`translate(-50%, ${y}px) rotateX(${tilt}deg) scale(${sc})`;
+  htext.style.transform=`translateY(${-rise*innerHeight*.26}px) scale(${1-rise*.06})`; htext.style.opacity=1-seg(p,.06,.18);
+  const k= p<.3?0 : p<.45?1 : p<.82?2 : 3;
+  shots.forEach((im,i)=>im.classList.toggle('on',i===k)); url.textContent=stages[k][0]; wstage.textContent=stages[k][1]; wcap.textContent=stages[k][2];
+  S.wave=easeIO(seg(p,.46,.82)); S.fix=0; legend.classList.toggle('in', p>.44);
+  S.cam=easeIO(seg(p,.2,1))*.35;
+});
+(function loop(now){
+  const heroR=document.getElementById('hero').getBoundingClientRect();
+  if(heroR.bottom>0){ mx.st.t=now/1000; mx.st.wave=S.wave; mx.st.fix=S.fix; mx.st.cam=S.cam; mx.st.mx=lerp(mx.st.mx,M.mouse.x,.05); mx.st.my=lerp(mx.st.my,M.mouse.y,.05); mx.draw(); }
+  requestAnimationFrame(loop);
+})(performance.now());
+</script>
+<script src="shared/interactions.js?v=2"></script>
+<script src="shared/fit.js?v=2"></script>
+</body>
+</html>

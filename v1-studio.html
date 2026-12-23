@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innotest — Version 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/white.css">
+<style>
+/* Variation 1 type: Plus Jakarta Sans (the Innotest wordmark face) */
+:root{--sans:'Plus Jakarta Sans',system-ui,sans-serif;--hfont:'Plus Jakarta Sans',system-ui,sans-serif}
+body{font-size:16px}
+.hcopy h1{font-weight:700!important;letter-spacing:-.045em!important;line-height:1.02!important}
+.sh h2,.cgrid h2,.ctab h2,.H{font-weight:700!important;letter-spacing:-.04em!important}
+.mcard h3,.card h3,.way h3,.cap h3,.rph b{font-weight:600!important;letter-spacing:-.025em!important}
+.btn{font-weight:600}
+/* HERO */
+.hero{position:relative;height:100vh;min-height:680px;background:var(--soft);overflow:hidden}
+#logo3d{position:absolute;inset:0;width:100%;height:100%}
+.hgrid{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hcopy{padding-top:40px}
+.hcopy h1{font:400 clamp(46px,5.2vw,80px)/1.02 var(--sans);letter-spacing:-.045em;margin:22px 0 22px}
+.hcopy h1 .g{color:var(--green)}
+.hcopy p{font-size:18px;color:var(--body);max-width:500px;margin:0 0 32px}
+.trust{display:flex;gap:22px;margin-top:44px;align-items:center}
+.trust span{font:500 13px/1 var(--sans);color:var(--mute)}
+.trust b{font:500 15px/1 var(--sans);color:var(--body);letter-spacing:-.01em}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 14px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;font:500 13.5px/1 var(--sans);white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .8s,transform 1s cubic-bezier(.2,.75,0,1)}
+.chip.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.chip .ic{width:28px;height:28px;border-radius:8px;background:var(--mint);display:grid;place-items:center}
+.chip .ok{width:7px;height:7px;border-radius:50%;background:var(--green2);margin-left:4px}
+.hlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hlines line{stroke:#cfd8d3;stroke-width:1;stroke-dasharray:3 5;transition:opacity .8s}
+.iso .blk.core .top svg{transform:rotateZ(-45deg)}
+</style>
+<link rel="stylesheet" href="shared/fit.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg width="26" height="30" viewBox="4 4 27 32"><path d="M10.6577 5L4.85938 8.52941L24.0383 20.3318C24.2562 20.4659 24.2503 20.7846 24.0276 20.9106L10.319 28.6658C10.0949 28.7926 9.81736 28.6307 9.81736 28.3732V20.042L4.85938 17.605V30.9664L11.6661 35L30.1501 23.6568C30.3088 23.5594 30.4056 23.3865 30.4056 23.2002V17.0168L10.6577 5Z" fill="#017830"/><path d="M9.90139 13.6553L4.85938 10.6301V15.7562L9.90139 18.3612V13.6553Z" fill="#101513"/></svg>Innotest</a>
+  <div class="links"><a href="#">Platform</a><a href="#">Testing</a><a href="#">AI</a><a href="#">Capabilities</a><a href="#">Resources</a></div>
+  <div class="navr"><a class="btn t" href="#">Sign in</a><a class="btn g" href="#">Start a Project</a></div>
+</div></nav>
+
+<header class="hero" id="main">
+  <canvas id="logo3d"></canvas>
+  <svg class="hlines" id="hlines"></svg>
+  <div class="chips" id="chips"></div>
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <span class="eyebrow reveal"><i></i>AI-powered software testing platform</span>
+      <h1 data-split>Every kind of software test.<br><span class="g">One platform.</span></h1>
+      <p class="reveal" style="--d:300ms">Innotest brings UI, API, performance, accessibility and real-time testing together, with Scout AI to plan, run and explain your tests.</p>
+      <div class="ctas reveal" style="--d:450ms"><a class="btn g" href="#">Get Started</a><a class="btn o" href="#mods">Explore modules</a></div>
+      <div class="trust reveal" style="--d:600ms"><span>Works with</span><b>Jira</b><b>GitHub</b><b>Zephyr Scale</b><b>Azure DevOps</b></div>
+    </div>
+    <div></div>
+  </div>
+</header>
+<!--#SHARED-->
+<div class="vswitch"><a class="on" href="v1-studio.html">Version 1</a><a href="v2-field.html">Version 2</a><a href="v3-flow.html">Version 3</a><a href="v4-orbit.html">Version 4</a><a href="v5-inspect.html">Version 5</a><a href="v7-focus.html">Version 7</a></div>
+<script src="shared/vendor/motion.js"></script>
+<script src="shared/sections.js?v=2"></script>
+<script src="shared/motion.js"></script>
+<script src="shared/logo-3d.js"></script>
+<script>
+const {seg,ease,easeIO,pin,lerp}=M;
+SECTIONS_WIRE();
+const lg=LogoMark(document.getElementById('logo3d'),{join:0,zoom:.62,bg:[.965,.972,.968]});
+const mods=[['Scout AI','<rect x="5" y="8" width="14" height="10" rx="4"/><path d="M12 8V5"/>'],['UI Testing','<rect x="4" y="5" width="16" height="13" rx="2"/><path d="M4 9h16"/>'],['API Testing','<path d="M4 9h12M12 5l4 4-4 4M20 15H8M12 11l-4 4 4 4"/>'],['Performance','<path d="M5 19V11M11 19V6M17 19v-8"/>'],['Real Time','<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>'],['Accessibility','<circle cx="12" cy="12" r="7"/><path d="M12 5v14"/>']];
+const chipsEl=document.getElementById('chips'), lines=document.getElementById('hlines');
+const chips=mods.map(([n,ic])=>{const d=document.createElement('div'); d.className='chip'; d.innerHTML=`<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#017830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>${n}<span class="ok"></span>`; chipsEl.appendChild(d); const l=document.createElementNS('http://www.w3.org/2000/svg','line'); l.style.opacity=0; lines.appendChild(l); return {d,l};});
+const t0=performance.now(); let shown=false;
+function heroFrame(now){
+  const t=(now-t0)/1000;
+  lg.st.join=Math.min(1,easeIO(Math.max(0,(t-.4)/1.6)));
+  const sy=Math.min(1,scrollY/innerHeight);
+  lg.st.mx=lerp(lg.st.mx,M.mouse.x*.7,.05); lg.st.my=lerp(lg.st.my,M.mouse.y*.45,.05);
+  lg.st.spin=Math.sin(t*.5)*.08 + sy*.6;
+  const W=innerWidth,H=innerHeight; const cx=W*.73, cy=H*.54 - sy*H*.12;
+  lg.st.ox=.23*(W/H); lg.st.oy=-.04+sy*.1; lg.st.zoom=.62+M.ease(Math.min(1,sy*1.6))*.22; // first scroll: the logo scales up
+  lg.draw(t);
+  if(lg.st.join>=1 && !shown){ shown=true; chips.forEach((c,i)=>setTimeout(()=>{c.d.classList.add('in'); c.l.style.opacity=.9;},i*110)); }
+  const R=H*.33*(1+M.ease(Math.min(1,sy*1.6))*.22);
+  chips.forEach((c,i)=>{ const a=-Math.PI/2 + i*Math.PI/3; const depth=(i%2?18:-12);
+    const x=cx+Math.cos(a)*R*1.32 + M.mouse.x*depth, y=cy+Math.sin(a)*R + M.mouse.y*depth*.7 - sy*H*(.05+i*.02);
+    c.d.style.left=x+'px'; c.d.style.top=y+'px'; c.l.setAttribute('x1',cx); c.l.setAttribute('y1',cy); c.l.setAttribute('x2',x); c.l.setAttribute('y2',y); });
+}
+(function loop(now){ if(scrollY<innerHeight*1.1) heroFrame(now); requestAnimationFrame(loop); })(performance.now());
+</script>
+<script src="shared/interactions.js?v=2"></script>
+<script src="shared/fit.js?v=2"></script>
+</body>
+</html>
