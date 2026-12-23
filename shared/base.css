@@ -1,0 +1,59 @@
+/* shared resets + split-text motion */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.split .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .si{display:inline-block;transform:translate3d(0,105%,0);transition:transform .95s cubic-bezier(.2,.75,0,1);transition-delay:calc(var(--i) * 38ms)}
+.split.in .si{transform:none}
+.split[data-split=chars] .si{transition-delay:calc(var(--i) * 18ms)}
+
+.reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.75,0,1);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+[data-type]::after{content:"";display:inline-block;width:.06em;height:1em;margin-left:.06em;vertical-align:-.12em;background:currentColor;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+.pin{position:relative}
+.pin>.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+
+[data-drag]{overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+[data-drag]::-webkit-scrollbar{display:none}
+[data-drag].dragging{cursor:grabbing}
+
+.nav{transition:transform .5s cubic-bezier(.2,.75,0,1)}
+.nav.hide{transform:translateY(-120%)}
+
+/* when Motion drives the entrance, CSS only holds the start state */
+.mo .split .si,.mo .reveal{transition:none}
+.mo [data-stagger]>*{opacity:0}
+.mo [data-stagger]>.reveal{transform:none}
+
+/* keyboard focus stays visible (UI UX Pro Max: accessibility, priority 1) */
+:focus-visible{outline:2px solid #017830;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:1000;background:#101513;color:#fff;padding:10px 14px;border-radius:8px;font:600 14px/1 system-ui}
+.skip:focus{top:12px}
+
+@media (prefers-reduced-motion: reduce){
+  .split .si,.reveal{transition:none;transform:none;opacity:1}
+  [data-stagger]>*{opacity:1!important}
+  html{scroll-behavior:auto}
+}
+
+/* variant switcher (prototype only) */
+.vswitch{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:4px;padding:4px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:#fff;border:1px solid #e4e4e0;font:500 12px/1 'Geist',system-ui,sans-serif}
+.vswitch a{padding:8px 12px;border-radius:999px;color:#555;white-space:nowrap}
+@media (max-width:560px){.vswitch{bottom:10px;gap:2px}.vswitch a{padding:7px 9px;font-size:11px}}
+.vswitch a.on{background:#111;color:#fff}
+
+/* UI UX Pro Max: balanced headline lines, no orphan words */
+h1,h2,h3{text-wrap:balance}
+
+/* Lenis smooth scroll (shared/vendor/lenis.min.js, v1.3.30) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}

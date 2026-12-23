@@ -1,0 +1,243 @@
+/* Version 4 · closing sections: integrations, clients, testimonials, FAQ, footer.
+   Inspiration (Maxi Best Of): Pacer Intelligence (quotes whose key words light up), Nominal (one pinned quote at a time),
+   Rainbrand ("Asked, answered." with a sticky heading) and Kanu (numbered questions), Stack Health (logo chips).
+   Same type, greys and green as the rest of V4; motion is scroll-driven like the hero orbit and Meet Scout. */
+
+.orbitpage .xh{margin:0;font:500 clamp(34px,3.6vw,56px)/1.05 var(--sans);letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.orbitpage .xlead{margin:18px 0 0;max-width:440px;font-size:17px;line-height:1.55;color:var(--body)}
+.orbitpage .xc{text-align:center;margin-left:auto;margin-right:auto}
+.orbitpage .xn{font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--mute);font-variant-numeric:tabular-nums}
+/* headings and leads rise once as the section enters */
+.orbitpage .xrise{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,0,1),transform .9s cubic-bezier(.2,.7,0,1);transition-delay:var(--d,0ms)}
+.orbitpage .xrise.in{opacity:1;transform:none}
+
+/* ---------- 05 INTEGRATIONS (pinned 300vh) ---------- */
+.xint{position:relative;height:300vh;background:#fff}
+.xint-stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center;overflow:hidden}
+.xint-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,90px);align-items:center}
+.xint-list{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.xint-list li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.xint-list li b,.xint-list li p{transition:color .45s}
+.xint-list li:not(.on) b,.xint-list li:not(.on) p{color:var(--mute)}
+.xint-list li .xn{padding-top:4px;transition:color .45s}
+.xint-list li.on .xn{color:var(--green)}
+.xint-list b{display:block;font:500 18px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.xint-list p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+.xhub{position:relative;width:min(100%,560px,calc(100svh - 160px));aspect-ratio:1;margin:0 auto;
+  background:radial-gradient(circle at 50% 50%,#f3f6f4 0 34%,transparent 34.2%),radial-gradient(circle,#e6eae7 1px,transparent 1.3px) 0 0/24px 24px;border-radius:28px}
+.xwires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xwires path{fill:none;stroke:#cfd6d2;stroke-width:1.6;stroke-dasharray:var(--len,400);stroke-dashoffset:calc(var(--len,400) * (1 - var(--p,0)));stroke-linecap:round}
+.xwires path.on{stroke:var(--green)}
+.xwires circle{fill:var(--green)}
+.xcore{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--cs,1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 1px 2px rgba(16,21,19,.05),0 18px 40px -22px rgba(1,120,48,.35);font:500 15px/1 var(--sans);letter-spacing:-.02em;color:var(--ink);z-index:2}
+.xcore svg{width:30%;height:auto}
+.xtile{position:absolute;left:var(--x);top:var(--y);width:23%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(16,21,19,.05),0 10px 24px -18px rgba(16,21,19,.3);
+  font:500 13px/1.2 var(--sans);color:var(--ink);text-align:center;z-index:2;
+  transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--ts,1));opacity:var(--to,1);transition:border-color .45s,box-shadow .45s}
+.xtile img,.xtile .zmark{width:34%;height:auto;aspect-ratio:1}
+.xtile .zmark{display:grid;place-items:center;border-radius:22%;background:#3b5bdb;color:#fff;font:700 clamp(14px,1.5vw,20px)/1 var(--sans);font-style:normal}
+.xtile.on{border-color:rgba(1,120,48,.45);box-shadow:0 1px 2px rgba(16,21,19,.05),0 16px 30px -18px rgba(1,120,48,.45)}
+
+/* ---------- 06 CLIENTS ---------- */
+.xcl{padding:clamp(90px,14vh,150px) 0;background:#fff;overflow:hidden}
+.xmq{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.xcl .wrap+.xmq{margin-top:clamp(44px,7vh,70px)}
+.xmq-in{display:flex;gap:16px;width:max-content;will-change:transform}
+.xlogo{flex:none;display:inline-flex;align-items:center;gap:12px;height:84px;padding:0 34px;border:1px solid var(--line);border-radius:14px;background:#fafbfa;
+  font:600 21px/1 var(--sans);letter-spacing:-.035em;color:#5b625e;white-space:nowrap;transition:color .35s,background .35s,border-color .35s}
+.xlogo:hover{color:var(--ink);background:#fff;border-color:#d5dbd7}
+.xlogo i{width:22px;height:22px;flex:none;background:currentColor;opacity:.85}
+.xlogo i.g1{border-radius:50%}
+.xlogo i.g2{border-radius:5px;transform:rotate(45deg) scale(.82)}
+.xlogo i.g3{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.xlogo i.g4{border-radius:50% 50% 4px 4px}
+
+/* ---------- 07 TESTIMONIALS (pinned: title tilts back, tilted cards rise, row slides) ---------- */
+.xvo{position:relative;height:420vh;background:var(--soft,#f6f8f7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.xvo-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xvo-title{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;pointer-events:none;
+  font:600 clamp(56px,8.4vw,150px)/.95 var(--sans);letter-spacing:-.055em;color:var(--ink);
+  transform:translateY(-50%) translateY(var(--ty,0px)) rotate(var(--rot,0deg)) scale(var(--sc,1));opacity:var(--op,1);transform-origin:50% 50%}
+.xvo-title span{display:block}
+.xvo-title span:last-child{color:var(--green)}
+.xvo-track{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);padding:0 max(32px,calc((100vw - 1200px)/2));
+  transform:translate3d(var(--tx,0px),-50%,0);cursor:grab;touch-action:pan-y;outline:none}
+.xvo-track.drag{cursor:grabbing;user-select:none}
+.xvo-track:focus-visible{outline:2px solid var(--green);outline-offset:8px;border-radius:12px}
+.xq{flex:none;width:clamp(290px,26vw,370px);min-height:clamp(300px,36vh,360px);box-sizing:border-box;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  padding:clamp(26px,2.4vw,34px);border-radius:18px;
+  transform:translate3d(0,calc(var(--y,0px) + var(--rise,0px)),0) rotate(var(--r,0deg));will-change:transform;transition:box-shadow .4s}
+.xq::before{content:"";display:block;width:30px;height:23px;margin-bottom:-8px;background:currentColor;opacity:.9;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-5 1-7 4-7 8h6v14zm20 0V15c0-9 5-14 13-15l1 4c-5 1-7 4-7 8h6v14z'/%3E%3C/svg%3E") no-repeat 0 0/contain;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-5 1-7 4-7 8h6v14zm20 0V15c0-9 5-14 13-15l1 4c-5 1-7 4-7 8h6v14z'/%3E%3C/svg%3E") no-repeat 0 0/contain}
+.xq blockquote{margin:0;flex:1;font:500 clamp(17px,1.35vw,20px)/1.45 var(--sans);letter-spacing:-.015em}
+.xq figcaption{font-size:14px;line-height:1.4}
+.xq figcaption b{display:block;font:600 15px/1.3 var(--sans)}
+.xq.g{background:var(--green);color:#fff;box-shadow:0 24px 50px -30px rgba(1,120,48,.7)}
+.xq.g figcaption span{color:rgba(255,255,255,.82)}
+.xq.w{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(16,21,19,.35)}
+.xq.w::before{color:var(--green)}
+.xq.w figcaption span{color:var(--body)}
+.xq:hover{box-shadow:0 30px 60px -30px rgba(16,21,19,.45)}
+
+/* ---------- 08 FAQ ---------- */
+.xfaq{padding:clamp(100px,15vh,170px) 0;background:#fff}
+.xfaq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,110px);align-items:start}
+.xfaq-side{position:sticky;top:120px}
+.xfaq-side .xh{font-size:clamp(44px,5vw,80px);line-height:.98}
+.xfaq-side .btn{margin-top:28px;border-radius:6px}
+.xfaq-list{border-top:1px solid var(--line)}
+.xqa{border-bottom:1px solid var(--line)}
+.xqa h3{margin:0}
+.xqa button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:22px;padding:26px 4px;cursor:pointer;font:500 clamp(18px,1.5vw,22px)/1.3 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.xqa button:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+.xqa .xqt{flex:1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.xqa button:hover .xqt{transform:translateX(6px)}
+.xqa .xn{flex:none;width:26px}
+.xpm{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);transition:background .35s,border-color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.xpm::before,.xpm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;background:var(--ink);border-radius:2px;transition:background .35s}
+.xpm::after{transform:rotate(90deg)}
+.xqa button[aria-expanded="true"] .xpm{transform:rotate(45deg);background:var(--green);border-color:var(--green)}
+.xqa button[aria-expanded="true"] .xpm::before,.xqa button[aria-expanded="true"] .xpm::after{background:#fff}
+.xa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.xa>div{overflow:hidden}
+.xa p{margin:0;padding:0 56px 26px 52px;font-size:16.5px;line-height:1.6;color:var(--body);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.xqa.open .xa{grid-template-rows:1fr}
+.xqa.open .xa p{opacity:1;transform:none;transition-delay:.08s}
+
+/* ---------- FOOTER (moving wire grid, test cells flash pass / fail) ---------- */
+.orbitpage .xfoot{position:relative;overflow:hidden;padding:clamp(130px,22vh,220px) 0 0;border-top:0;background:#fff;isolation:isolate}
+.xgrid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.xf-top{text-align:center}
+.xf-say{max-width:860px;margin:0 auto;font:500 clamp(26px,2.8vw,42px)/1.22 var(--sans);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.xf-top .ctas{margin-top:30px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.xf-top .btn{border-radius:6px}
+.orbitpage .xf-panel{position:relative;margin-top:clamp(110px,18vh,190px);margin-bottom:clamp(220px,34vh,320px);padding:0}
+.orbitpage .xf-panel .legal{margin-top:32px}
+.orbitpage .xfoot .fgrid p{max-width:290px;font-size:14.5px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .xvo{height:auto}.xvo-stick{position:static;height:auto;overflow:visible;padding:clamp(80px,12vh,120px) 0 clamp(60px,9vh,100px)}
+  .xvo-title{position:static;transform:none!important;opacity:1!important;font-size:clamp(40px,8vw,72px);padding:0 24px}
+  .xvo-track{position:static;transform:none!important;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px 24px 60px;cursor:auto;touch-action:auto;scrollbar-width:none}
+  .xvo-track::-webkit-scrollbar{display:none}
+  .xq{scroll-snap-align:center;width:min(80vw,340px)}
+  .xint{height:auto}.xint-stick{position:static;height:auto;padding:clamp(80px,12vh,120px) 0}
+  .xint-grid{grid-template-columns:1fr}.xhub{width:min(100%,480px);order:-1}
+  .xint-list li{opacity:1}
+  .xfaq-grid{grid-template-columns:1fr}.xfaq-side{position:static}
+}
+@media (max-width:900px){
+  .orbitpage .xfoot{padding-top:100px}
+  .orbitpage .xf-panel{margin-top:80px;margin-bottom:200px}
+}
+@media (max-width:600px){
+  .orbitpage .xint .xh br{display:none}
+  .xlogo{height:64px;padding:0 22px;font-size:17px}
+  .xqa button{gap:14px;padding:20px 0}
+  .xqa .xn{width:20px}
+  .xa p{padding:0 0 22px 34px;font-size:15.5px}
+  .xtile{font-size:11px;gap:6px;border-radius:14px}
+  .xcore{border-radius:18px;font-size:12px}
+  .orbitpage .xfoot .fgrid{grid-template-columns:1fr 1fr;gap:28px}
+  .orbitpage .xfoot .fgrid>div:first-child{grid-column:1/-1}
+  .orbitpage .xfoot .legal{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .orbitpage .xrise{opacity:1;transform:none;transition:none}
+  .xq{--rise:0px!important}
+  }
+
+/* ---------- SECTION RHYTHM (hero → impact → Meet Scout) ----------
+   The impact metrics sit in their own soft band with hairline edges and real space above and below,
+   so the hero, the metrics and Meet Scout AI read as three sections, not one. */
+.orbitpage .oimpact{margin-top:clamp(40px,7vh,90px);padding:clamp(64px,10vh,110px) 0;background:var(--soft,#f6f8f7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.orbitpage .oimpact+.meet{margin-top:min(0px,calc(260px - 50vh))}
+@media (max-width:760px){.orbitpage .oimpact{margin-top:24px;padding:56px 0}}
+
+/* ---------- SQUARE CORNERS (V4): minimal radius everywhere ----------
+   Buttons 6px, cards and frames 8px, chips 4px. Status dots, spinners and the laptop / product mock-ups keep their real shapes. */
+.orbitpage .btn,.orbitpage.flowpage .nav .btn,.orbitpage .fh-center .btn,.orbitpage .xf-top .btn,.orbitpage .xfaq-side .btn{border-radius:6px}
+.orbitpage.flowpage .nav .wrap{border-radius:10px}
+.orbitpage .ocard,.orbitpage .xq,.orbitpage .xtile,.orbitpage .xcore,.orbitpage .xhub,.orbitpage .xlogo,
+.orbitpage .fmedia,.orbitpage .fvid{border-radius:8px}
+.orbitpage .ocard .oi{border-radius:6px}
+.orbitpage .ocard .ov{border-radius:6px}
+.orbitpage .ocard .ot,.orbitpage .o200,.orbitpage .ov span[class]{border-radius:4px}
+.orbitpage .xtile .zmark{border-radius:4px}
+.orbitpage .xpm{border-radius:6px}
+.orbitpage .xvo-track:focus-visible,.orbitpage .xqa button:focus-visible{border-radius:4px}
+
+/* ================= RESPONSIVE: desktop ≥1100, tablet 768–1099, mobile ≤767 ================= */
+.orbitpage .xmenu{display:none}
+.orbitpage .nav .links .xnav-cta{display:none}
+
+/* tablet */
+@media (max-width:1099px){
+  .orbitpage .wrap{padding-left:32px;padding-right:32px}
+  .orbitpage.flowpage .nav .wrap{padding-left:20px;padding-right:8px}
+  .orbitpage .try .tgrid{gap:40px}
+}
+@media (min-width:768px) and (max-width:1099px) and (orientation:portrait){
+  .orbitpage .try .tgrid{grid-template-columns:1fr;max-width:720px;margin:0 auto;gap:28px;align-content:center}
+  .orbitpage .tleft{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:end}
+  .orbitpage .tleft h2{grid-column:1}
+  .orbitpage .tlead{grid-column:2;margin:0}
+  .orbitpage .tsteps{grid-column:1/-1;margin-top:110px}
+  .orbitpage .tnote{grid-column:1/-1;margin-top:12px}
+  .orbitpage .tright{max-width:600px;width:100%;justify-self:center}
+}
+
+/* mobile */
+@media (max-width:767px){
+  .orbitpage .wrap{padding-left:20px;padding-right:20px}
+  /* nav: logo + menu button; links open in a panel under the bar */
+  .orbitpage.flowpage .nav .wrap,.orbitpage.flowpage .nav:not(.scrolled) .wrap{position:relative;max-width:none;margin:10px 12px 0;height:56px;padding:0 6px 0 16px}
+  .orbitpage .nav .navr{display:none}
+  .orbitpage .xmenu{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:44px;height:44px;border:0;border-radius:6px;background:transparent;cursor:pointer;color:var(--ink)}
+  .orbitpage .xmenu span{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;transition:transform .25s cubic-bezier(.2,.7,0,1)}
+  .orbitpage .nav.open .xmenu span:first-child{transform:translateY(4px) rotate(45deg)}
+  .orbitpage .nav.open .xmenu span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .orbitpage .xmenu:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .orbitpage .nav .links{position:absolute;left:0;right:0;top:calc(100% + 8px);display:flex;flex-direction:column;gap:2px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(16,21,19,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,0,1),visibility 0s .25s}
+  .orbitpage .nav.open .links{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.7,0,1)}
+  .orbitpage .nav .links a{display:flex;align-items:center;min-height:48px;padding:0 12px;font-size:17px;color:var(--ink);border-radius:6px}
+  .orbitpage .nav .links a::after{display:none}
+  .orbitpage .nav .links a:not(.btn):active{background:var(--soft)}
+  .orbitpage .nav .links .xnav-cta{display:flex;justify-content:center;margin-top:6px;color:#fff;height:48px}
+  /* hero */
+  .orbitpage .fh-center{padding:0 20px}
+  .orbitpage .fh-title{font-size:clamp(30px,9.4vw,40px);line-height:1.08}
+  .orbitpage .fh-title .ln{white-space:normal}
+  .orbitpage .fh-sub{font-size:16px}
+  /* meet scout */
+  .orbitpage .pillh{font-size:clamp(26px,8.2vw,56px)}
+  .orbitpage .pillsub{padding:0 20px;text-align:center;font-size:16px}
+  /* scout replay: stacked, still pinned so the replay plays with the scroll */
+  .orbitpage .try .tgrid{grid-template-columns:1fr;gap:18px;align-content:center;padding-top:56px}
+  .orbitpage .tleft h2{font-size:clamp(26px,7.6vw,34px)}
+  .orbitpage .tlead{font-size:16px;line-height:1.5;margin-top:10px}
+  .orbitpage .tsteps{margin-top:64px;gap:6px}
+  .orbitpage .tsteps li{font-size:12px;padding-top:8px}
+  .orbitpage .tsteps li b{font-size:12px;margin-bottom:4px}
+  .orbitpage .tnote{margin-top:10px;font-size:12px}
+  /* readable small text and bigger tap targets */
+  .orbitpage .xfoot .fgrid a{display:inline-block;padding:10px 0}
+  .orbitpage .xfoot .fgrid h4{font-size:12px}
+  .orbitpage .xfoot .legal,.orbitpage .xfoot .legal *{font-size:12px}
+  .vswitch a{padding-top:10px;padding-bottom:10px}
+}
+@media (max-width:767px) and (max-height:700px){
+  .orbitpage .tlead{display:none}
+}
+@media (prefers-reduced-motion:reduce){.orbitpage .nav .links,.orbitpage .xmenu span{transition:none!important}}
+@media (min-width:768px) and (max-width:1099px) and (orientation:landscape){
+  .orbitpage .tleft h2{font-size:clamp(30px,3.6vw,40px)}
+  .orbitpage .tlead{font-size:16px}
+  .orbitpage .tsteps{margin-top:120px;gap:8px}
+  .orbitpage .tsteps li{font-size:12.5px}
+  .orbitpage .tsteps li b{font-size:12px}
+}

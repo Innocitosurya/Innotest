@@ -1,0 +1,10 @@
+/* Every image shown whole: no cover-crop, no over-scale. fit.js switches mismatched images to contain + padding. */
+.viz.photo img,.wphoto img,.shot img,.acard img,.acard.on img,.ccard .ci img,.wshots img,.mitem .mi img,.mitem:hover .mi img,.ccard:hover .ci img,.viz img{transform:none!important;scale:1!important}
+img.fitbg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:blur(22px) saturate(1.1);opacity:.85;clip-path:inset(0);transform:scale(1.15)!important;pointer-events:none;border:0!important;margin:0!important;max-width:none!important}
+img.fitc{object-fit:contain!important;object-position:50% 50%!important}
+img.fitc.shotpad{background:#f4f6f5!important}
+img.fitf{object-fit:fill!important}
+.tp0 img.fitc{object-position:50% 0!important;background:#fff!important}
+.acard img.fitbg{filter:blur(30px) saturate(.9)!important;opacity:1!important}
+.acard img:not(.fitbg){transition:opacity .5s,filter .9s!important}
+.acard:not(.on) img.fitc:not(.fitbg){opacity:0!important}
